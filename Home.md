@@ -15,10 +15,10 @@ Welcome to the 2023-2-SpringCloud-Study wiki!
 
 </table>
 
-## 🌿 WWL (What We Learned)
+## 📒 WWL (What We Learned)
 
-## 🌿 Troubleshooting
+## 🎯 Troubleshooting
 
-## 🌿 Team Rules
+## 🤝 Team Rules
 
 
