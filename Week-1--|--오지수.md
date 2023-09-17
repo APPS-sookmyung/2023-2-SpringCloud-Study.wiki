@@ -114,7 +114,10 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 3. Authentication and authorization
     - API를 사용함에 있어서 **인증은 필수**가 되어야 한다.
 
-## Monolithic vs. Microservice
+## 🤼 Monolithic vs. Microservice
+Monolith → front/back → microservice architecture
+<img width="862" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/94fdc92a-ff52-4484-bb99-1d0ea8797da9">
+
 ### Monolithic 
 → 하나의 소프트웨어 안에 전부 포함시켜서 처리하는 방식 (백엔 + 프엔 등등)
 - 모든 업무 로직이 하나의 애플리케이션 형태로 패키징 되어 서비스
@@ -125,7 +128,7 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 ### Microservice
 → 함께 작동하는 작은 규모의 서비스들! 
 → 비즈니스 기능 중심으로 구축되어야 하고, 완전하게 자동화된 배포 시스템을 사용해야 함.
-
+- 백엔드 안에서도 각각의 서비스가 독립적으로 구분되고, 각각의 비즈니스 로직과 DB관련 로직을 정리함. (DB도 다름!)
 
 ## Microservice Architecture란?
 
