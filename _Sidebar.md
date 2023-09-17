@@ -3,7 +3,7 @@
 ## 📒 WWL (What We Learned)
 
 <details>
-<summary><h3>🌱 Week 1: Microservice와 Spring Cloud의 소개 </h3></summary>
+<summary>🌱 Week 1: Microservice와 Spring Cloud의 소개</summary>
 <div markdown="1">
 
 - [김진영 1주차 정리]()
