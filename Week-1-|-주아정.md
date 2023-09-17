@@ -1,3 +1,6 @@
+# S0 : Microservice와 Spring Cloud의 소개
+Written By [Ajeong Joo](https://github.com/ajung7038)
+
 ## 소프트웨어 아키텍처
 ### Antifiagile의 네 가지 특징
 - Auto scalling
