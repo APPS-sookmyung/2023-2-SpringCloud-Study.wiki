@@ -8,7 +8,7 @@
 
 - [김진영 1주차 정리]()
 - [오지수 1주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-1--%7C--%EC%98%A4%EC%A7%80%EC%88%98#section-0-introduction-to-microservices-and-spring-cloud)
-- [주아정 1주차 정리]()
+- [주아정 1주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-1-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 </div>
 </details>
