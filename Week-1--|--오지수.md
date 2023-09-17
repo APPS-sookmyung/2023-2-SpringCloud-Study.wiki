@@ -2,7 +2,7 @@
 Written By [Lucy Oh](https://github.com/5jisoo)
 
 ## Software Architecture
-### Antifragile
+### ⚒️ Antifragile
 1. Auto Scaling: 자동 확장성
     - 사용자에 따라 자동으로 인스턴스 증가 가능 
 2. Microservices
@@ -14,7 +14,7 @@ Written By [Lucy Oh](https://github.com/5jisoo)
     - CI/CD 배포 파이프라인: 지속적인 통합과 배포 파이프라인
     - 수십, 수백개의 마이크로 서비스를 빌드하고 자동화된 시스템을 구축하며 다른 작업으로 넘기는 것을 파이프라인 이라고 함. 
 
-## Cloud Native Architecture
+## ☁️ Cloud Native Architecture
 
 ### 확장 가능한 아키텍처
 - 시스템의 수평적 확장에 유연
@@ -29,7 +29,7 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 ### 장애 복구
 - 특정 서비스에 오류가 발생해도 다른 서비스에 영향을 주지 않음.
 
-## Cloud Native Application
+## 🌨️ Cloud Native Application
 ### CI/CD
 → 자동으로 빌드, 테스트, 배포와 통합이 됨!
 - 지속적인 통합 : CI
@@ -64,7 +64,7 @@ Written By [Lucy Oh](https://github.com/5jisoo)
     - 각자 필요한 부분만 독립적인 영역에서 실행시킬 수 있음.
     - 더 적은 리소스 사용, 가볍고 빠르게 운영 가능.
 
-## 12 Factors
+## 🤔 12 Factors
 [12 Factors - https://12factor.net/](https://12factor.net/)
 2012년 Heroku에서 일하던 개발자들은 클라우드 시대에 적합한 애플리케이션 개발과 배포 방법에 맞는 12가지 원칙을 개념화 함. 클라우드 서비스 시에 발생했던 문제점과 개선점, 시행 착오 등을 바탕으로 만들었다고!
 - [참고 자료: 클라우드 네이티브 기반 Twelve Factor 앱 개발: AWS Summit Online](https://www.youtube.com/watch?v=KmOjllGM4Fs)
