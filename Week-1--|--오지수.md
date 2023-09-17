@@ -131,16 +131,39 @@ Monolith → front/back → microservice architecture
 - 백엔드 안에서도 각각의 서비스가 독립적으로 구분되고, 각각의 비즈니스 로직과 DB관련 로직을 정리함. (DB도 다름!)
 
 ## 🫠 Microservice Architecture란?
+
 <img width="732" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/44685603-73f9-4240-8b28-84e54b82441e">
+
 - 이만큼 amazon과 NETFLIX는 클라우드 서비스를 적극적으로 활용하고 있으며, 그걸 서비스 인터페이스를 통해 공개하고 있다..!
 
-### 
+### MicroService의 특징
+1. Challenges 
+    - 기존의 개발 방식과 패러다임을 상당 부분 변경해야 함.
+2. Small Well Chosen Deployable Units 
+    - 독립적으로 가능한 형태의 작은 서비스로 이루어져야 함.
+3. Bounded Context 
+    - 서비스의 경계를 잘 구분해야 함.
+4. RESTful 
+    - 서로의 상태에 대해 REST API 방식을 사용하여 통신해야 함.
+5. Configuration Management 
+    - 설정 정보는 외부의 시스템에서 관리한다!: 하드 코딩 되어야 하는 정보는 바깥으로!
+6. Cloud Enabled 
+    - 클라우드 네이티브 기술을 최대한 활용한다
+7. Dynamic Scale Up And Scale Down 
+    - 부하 분산, Scale Up, Down은 동적으로 처리될 수 있어야 함.
+8. CI/CD 
+    - 자동 배포 관리.
+9. Visibility 
+    - 시각화 관리가 필요함.
 
 ## ❓ SOA vs MSA
 
+
 ## 🏢 Microservice Architecture Structures
 
+
 ## 🌿 Spring Cloud란?
+
 
 ## 📒 참고 자료
 - [Dowon Lee - Spring Cloud로 개발하는 마이크로서비스 어플리케이션](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EC%84%9C%EB%B9%84%EC%8A%A4)
