@@ -132,15 +132,17 @@ Monolith → front/back → microservice architecture
 
 ## 🫠 Microservice Architecture란?
 <img width="732" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/44685603-73f9-4240-8b28-84e54b82441e">
+- 이만큼 amazon과 NETFLIX는 클라우드 서비스를 적극적으로 활용하고 있으며, 그걸 서비스 인터페이스를 통해 공개하고 있다..!
 
+### 
 
-## SOA vs MSA
+## ❓ SOA vs MSA
 
-## Microservice Architecture Structures
+## 🏢 Microservice Architecture Structures
 
-## Spring Cloud란?
+## 🌿 Spring Cloud란?
 
-## 참고 자료
+## 📒 참고 자료
 - [Dowon Lee - Spring Cloud로 개발하는 마이크로서비스 어플리케이션](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EC%84%9C%EB%B9%84%EC%8A%A4)
 - [클라우드 네이티브 기반 Twelve Factor 앱 개발: AWS Summit Online](https://www.youtube.com/watch?v=KmOjllGM4Fs)
 
