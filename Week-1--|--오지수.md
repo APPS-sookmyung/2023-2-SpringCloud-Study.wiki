@@ -114,7 +114,28 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 3. Authentication and authorization
     - API를 사용함에 있어서 **인증은 필수**가 되어야 한다.
 
+## Monolithic vs. Microservice
+### Monolithic 
+→ 하나의 소프트웨어 안에 전부 포함시켜서 처리하는 방식 (백엔 + 프엔 등등)
+- 모든 업무 로직이 하나의 애플리케이션 형태로 패키징 되어 서비스
+- 데이터가 한 곳에 모여 참조되어 서비스됨.
+- 문제점
+    - 시스템의 일부를 수정하더라도 전체 시스템을 다시 빌드, 패키징해야 함.
+
+### Microservice
+→ 함께 작동하는 작은 규모의 서비스들! 
+→ 비즈니스 기능 중심으로 구축되어야 하고, 완전하게 자동화된 배포 시스템을 사용해야 함.
+
+
+## Microservice Architecture란?
+
+## SOA vs MSA
+
+## Microservice Architecture Structures
+
+## Spring Cloud란?
+
 ## 참고 자료
 - [Dowon Lee - Spring Cloud로 개발하는 마이크로서비스 어플리케이션](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EC%84%9C%EB%B9%84%EC%8A%A4)
-
+- [클라우드 네이티브 기반 Twelve Factor 앱 개발: AWS Summit Online](https://www.youtube.com/watch?v=KmOjllGM4Fs)
 
