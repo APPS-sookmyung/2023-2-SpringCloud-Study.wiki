@@ -1,8 +1,8 @@
 # Section 0. Introduction to Microservices and Spring Cloud
 Written By [Lucy Oh](https://github.com/5jisoo)
 
-## Software Architecture
-### ⚒️ Antifragile
+## ⚒️ Software Architecture
+### Antifragile
 1. Auto Scaling: 자동 확장성
     - 사용자에 따라 자동으로 인스턴스 증가 가능 
 2. Microservices
