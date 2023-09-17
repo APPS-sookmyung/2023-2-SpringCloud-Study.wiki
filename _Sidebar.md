@@ -2,7 +2,7 @@
 
 ## 📒 WWL (What We Learned)
 <details>
-<summary><h3>🌱 Week 1</h3></summary>
+<summary>🌱 Week 1</summary>
 <div markdown="1">
 
 - [김진영]()
@@ -11,9 +11,8 @@
 
 </div>
 </details>
-
 <details>
-<summary><h3>🌱 Week 2</h3></summary>
+<summary>🌱 Week 2</summary>
 <div markdown="1">
 
 - [김진영]()
