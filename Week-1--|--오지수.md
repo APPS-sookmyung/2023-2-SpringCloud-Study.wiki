@@ -130,7 +130,9 @@ Monolith → front/back → microservice architecture
 → 비즈니스 기능 중심으로 구축되어야 하고, 완전하게 자동화된 배포 시스템을 사용해야 함.
 - 백엔드 안에서도 각각의 서비스가 독립적으로 구분되고, 각각의 비즈니스 로직과 DB관련 로직을 정리함. (DB도 다름!)
 
-## Microservice Architecture란?
+## 🫠 Microservice Architecture란?
+<img width="732" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/44685603-73f9-4240-8b28-84e54b82441e">
+
 
 ## SOA vs MSA
 
