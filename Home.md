@@ -16,6 +16,10 @@ Welcome to the 2023-2-SpringCloud-Study wiki!
 </table>
 
 ## 📒 WWL (What We Learned)
+### 1️⃣ Week 1. 섹션 0. Microservice와 Spring Cloud의 소개
+- [김진영]()
+- [오지수](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-1--%7C--%EC%98%A4%EC%A7%80%EC%88%98#section-0-introduction-to-microservices-and-spring-cloud)
+- [주아정]()
 
 ## 🎯 Troubleshooting
 
