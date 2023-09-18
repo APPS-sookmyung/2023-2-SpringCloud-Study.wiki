@@ -174,8 +174,19 @@ RESTful Web Service
     - ex) `http://server/accounts`, `http://server/accounts/10`
 - LEVEL 2 : LEVEL 1 + HTTP Methods
     - 제공하려고 하는 리소스를 적절하게 용도와 상태에 따라서 HTTP 메소드에 맞게 설계하고, 서비스하는 단계
-    - 
+- LEVEL 3 : LEVEL 2 + HATEOAS
+    - DATA + NEXT POSSIBLE ACTIONS 
 
+### RESTful API를 위해 고려해야 할 추가 사항
+- Consumer first: 개발자보다 소비자 입장에서 소비할 수 있는 간단한 명령어로 직관적인 API 설계 필요
+- Make best user of HTTP: HTTP의 장점을 최대한 살려서 개발해야 함.
+- Request Methods: 리소스 표현값에 적절한 HTTP Method가 연동되어야 함.
+- Response Status: API 요청에 따른 적절한 상태 코드 전달 필요.
+- No secure info in URI: 
+- User plurals: 
+- User nouns for resources: 
+- For exceptions
+    - define a consistent approach
 
 ## 🏢 Microservice Architecture Structures
 
