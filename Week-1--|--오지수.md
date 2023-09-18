@@ -158,6 +158,24 @@ Monolith → front/back → microservice architecture
 
 ## ❓ SOA vs MSA
 
+### SOA와 MSA 비교
+
+|             | SOA                                               | MSA                                             |
+|-------------|---------------------------------------------------|---------------------------------------------------|
+|  공유 지향점| 재사용을 통한 비용 절감                            | 서비스 간의 결합도를 낮추어 변화에 능동적으로 대응 |
+| 기술 방식   | 공통의 서비스를 ESB에 모아 사업 측면에서 공통 서비스 형식으로 서비스 제공  | 각 독립된 서비스가 노출된 REST API를 사용 |
+
+### REST API
+RESTful Web Service
+- LEVEL 0 : Expose soap web services in rest style
+    - ex) `http://server/getPosts`, `http://server/deletePosts`, `http://server/doThis`
+- LEVEL 1 : Expose resources with proper uri
+    - 아직 http methods를 지정하고 있지는 않음.
+    - ex) `http://server/accounts`, `http://server/accounts/10`
+- LEVEL 2 : LEVEL 1 + HTTP Methods
+    - 제공하려고 하는 리소스를 적절하게 용도와 상태에 따라서 HTTP 메소드에 맞게 설계하고, 서비스하는 단계
+    - 
+
 
 ## 🏢 Microservice Architecture Structures
 
