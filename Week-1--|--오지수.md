@@ -182,14 +182,37 @@ RESTful Web Service
 - Make best user of HTTP: HTTP의 장점을 최대한 살려서 개발해야 함.
 - Request Methods: 리소스 표현값에 적절한 HTTP Method가 연동되어야 함.
 - Response Status: API 요청에 따른 적절한 상태 코드 전달 필요.
-- No secure info in URI: 
-- User plurals: 
-- User nouns for resources: 
+- No secure info in URI
+- User plurals: 복수형 사용하기
+- User nouns for resources: 명사형 사용하기
 - For exceptions
     - define a consistent approach
+    - 일관된 접근법 사용하기
 
 ## 🏢 Microservice Architecture Structures
+### 가장 정석적으로 채택된 구조
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/6112ab2a-4971-4d5d-b2a3-ef1532eb6fc2)
+1. Client 에서 API 요청
+2. API Gateway로 필요한 서비스 요청이 들어옴.
+3. Service Router가 들어온 요청이 어느 Microservice로 가야 하는지 Service Discovery에서 검색하여 찾아줌.
+4. Load Balancing이 직접 서비스로 이동할 수 있도록 도와줌.
+- Microservice 내에서 사용하고 있는 환경 설정 정보는 외부의 Config Store를 사용.
+- Microservice들은 컨테이너 가상화 기술을 통해 구성이 되어있음.
+- 만들어진 어플리케이션 배포를 위해 CI/CD Automation 기술을 사용함. 외부에 있는 시스템에 배포를 하고자 할 때 사용.
+- BackingServices 에는 Microservice에 저장된 다양한 storage들을 모아서 사용. 
+- Messaging 처리 시스템을 통해 하나의 서비스와 다른 서비스를 연결함.
+- Telemetry 기능은 모니터링 기능과 진단 기능을 가지고 있음.
 
+### Service Mesh Capabilities
+사진 상단의 Service Mesh 부분 참고
+- Service Mesh? 
+    - Microservice Architecture를 적용한 시스템의 내부 통신을 말함. 서비스 간의 통신을 추상화하고, 신뢰성있게 만드는 infra structure의 레이어!
+    - 다음과 같은 추상화를 통해 복잡한 네트워크를 제어, 추적하고 내부 네트워크에 관련된 로직을 추가함으로서 **안정성, 신뢰성, 탄력성, 표준성, 가시성, 보안성**.. 등을 확보함.
+
+### MSA 표준 구성요소
+- CNCF : Cloud Native Computing Foundation
+    - Cloud Native Interactive Landscape
+    - https://landscape.cncf.io/ : Cloud Native를 구축함으로써 서로 상호 연관될 수 있는 서비스들에 대해 표시함.
 
 ## 🌿 Spring Cloud란?
 
