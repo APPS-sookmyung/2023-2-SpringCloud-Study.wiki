@@ -191,7 +191,7 @@ RESTful Web Service
 
 ## 🏢 Microservice Architecture Structures
 ### 가장 정석적으로 채택된 구조
-![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/6112ab2a-4971-4d5d-b2a3-ef1532eb6fc2)
+<img width="90%" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/6112ab2a-4971-4d5d-b2a3-ef1532eb6fc2">
 1. Client 에서 API 요청
 2. API Gateway로 필요한 서비스 요청이 들어옴.
 3. Service Router가 들어온 요청이 어느 Microservice로 가야 하는지 Service Discovery에서 검색하여 찾아줌.
@@ -215,6 +215,8 @@ RESTful Web Service
     - https://landscape.cncf.io/ : Cloud Native를 구축함으로써 서로 상호 연관될 수 있는 서비스들에 대해 표시함.
 
 ## 🌿 Spring Cloud란?
+- [공식 문서 - Spring Cloud](https://spring.io/projects/spring-cloud)
+<img width="90%" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/79fa877e-26f3-4f4d-8299-9707fa32328e">
 
 
 ## 📒 참고 자료
