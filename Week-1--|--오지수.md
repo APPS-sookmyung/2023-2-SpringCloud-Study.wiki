@@ -218,6 +218,11 @@ RESTful Web Service
 - [공식 문서 - Spring Cloud](https://spring.io/projects/spring-cloud)
 <img width="90%" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/79fa877e-26f3-4f4d-8299-9707fa32328e">
 
+```
+Spring Cloud는 개발자들이 분산 시스템에서 흔히 사용되는 패턴을 신속하게 구축할 수 있도록 도구를 제공합니다. 이 패턴에는 구성 관리, 서비스 검색, 서킷 브레이커, 지능적인 라우팅, 마이크로 프록시, 컨트롤 버스, 일회용 토큰, 전역 락, 리더 선출, 분산 세션, 클러스터 상태 등이 포함됩니다. 분산 시스템의 조율은 보일러플레이트 패턴을 유발하며, Spring Cloud를 사용하면 개발자들은 이러한 패턴을 신속하게 구현한 서비스 및 응용 프로그램을 쉽게 구축할 수 있습니다. 이러한 서비스와 응용 프로그램은 개발자의 개인 노트북, 베어 메탈 데이터 센터 및 Cloud Foundry와 같은 관리되는 플랫폼을 포함한 모든 분산 환경에서 잘 작동합니다.
+- chat gpt..
+```
+
 
 ## 📒 참고 자료
 - [Dowon Lee - Spring Cloud로 개발하는 마이크로서비스 어플리케이션](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EC%84%9C%EB%B9%84%EC%8A%A4)
