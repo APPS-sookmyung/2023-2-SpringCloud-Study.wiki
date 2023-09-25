@@ -17,9 +17,9 @@
 <summary>🌱 Week 2: Service Discovery</summary>
 <div markdown="2">
 
-- [김진영 1주차 정리]()
-- [오지수 1주차 정리]()
-- [주아정 1주차 정리]()
+- [김진영 2주차 정리]()
+- [오지수 2주차 정리]()
+- [주아정 2주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-2-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 </div>
 </details>
