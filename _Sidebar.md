@@ -13,6 +13,17 @@
 </div>
 </details>
 
+<details>
+<summary>🌱 Week 2: Service Discovery</summary>
+<div markdown="2">
+
+- [김진영 1주차 정리]()
+- [오지수 1주차 정리]()
+- [주아정 1주차 정리]()
+
+</div>
+</details>
+
 ## 🎯 Troubleshooting
 
 ## 🤝 Team Rules
