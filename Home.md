@@ -24,7 +24,7 @@ Welcome to the 2023-2-SpringCloud-Study wiki!
 ### 2️⃣ Week 2. 섹션 1. Service Discovery
 - [김진영 2주차 정리]()
 - [오지수 2주차 정리]()
-- [주아정 2주차 정리]()
+- [주아정 2주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-2-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 ## 🎯 Troubleshooting
 
