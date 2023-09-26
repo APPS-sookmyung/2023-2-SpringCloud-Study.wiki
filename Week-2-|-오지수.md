@@ -33,4 +33,5 @@ eureka:
 ## User Servcie - 프로젝트 생성
 - `lombok`, `spring-web`, `devtools`, `netflix-eureka-client`를 추가.
 - `USER-SERVICE` 라는 micro service가 등록되었음을 확인할 수 있음. 
+  - 경고 메세지는 무시해도 좋음.
 <img width="950" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/273ad560-384d-41a9-a5d0-6925c2967bef">
