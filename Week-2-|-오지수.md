@@ -16,6 +16,7 @@ Eureka가 해주는 주된 역할? **Service Discovery!**
 3. 그 요청 정보가 Service Discovery에 전달이 되어 필요한 서비스를 찾아줌.
 
 ## Eureka Service Discovery - 프로젝트 생성
+- `netflix-eureka-server`를 추가.
 - 서버 가동 확인!
 <img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/0c800dee-7625-4c4e-9056-4452df3ebc4c">
 
@@ -28,3 +29,8 @@ eureka:
 ```
 
 - 그 외에 Gradle 버전을 7.3으로 변경해주었음.
+
+## User Servcie - 프로젝트 생성
+- `lombok`, `spring-web`, `devtools`, `netflix-eureka-client`를 추가.
+- `USER-SERVICE` 라는 micro service가 등록되었음을 확인할 수 있음. 
+<img width="950" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/273ad560-384d-41a9-a5d0-6925c2967bef">
