@@ -91,3 +91,19 @@ server:
 <img width="817" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/0692d4b9-cbb0-4395-a8cb-b11d4211869b">
 
 - 가동 후 대시 보드의 주소 위에 마우스를 올려 놓으면 다음과 같이 랜덤 생성된 포트를 확인할 수 있음.
+  - 하지만 두 개의 인스턴스를 동시 실행하면 Available Zones의 수가 2로 증가하지 않았다는 것을 확인 가능.
+
+<br>
+
+```yml
+eureka:
+  instance:
+    instance-id: ${spring.cloud.client.hostname}:${spring.application.instance_id:${random.value}}
+```
+다음과 같이 yml파일의 instance-id 부분을 수정하였음.
+
+<br>
+
+<img width="946" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/10c9361c-2126-4e78-b75d-c3cfcecf228e">
+
+- 정상 작동 확인 완료
