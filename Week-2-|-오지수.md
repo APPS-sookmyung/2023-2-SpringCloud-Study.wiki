@@ -56,3 +56,38 @@ eureka:
 - 유레카 대시보드를 새로고침 해보면?
   - USER-SERVICE의 Available Zones의 수가 2로 증가하였으며,
   - Status에 `localhost:9002`가 추가됨.
+
+→ 동일한 방법으로 terminal 을 통해 실행시키는 방법도 있음.
+- maven
+```shell
+$ mvn spring-boot:run -Dspring-boot.run.jvmArguments='-Dserver.port=9003'
+```
+
+- gradle
+```shell
+> ./gradlew bootrun --args ' --server.port=9003'
+
+// java jar 기준
+> java -jar "-Dserver.port=9003" ./user-service.jar
+
+// gradle로 jar 만들기 - /build/libs에서 jar 파일 확인 가능
+> ./gradlew build
+
+// gradle로 boot 실행하기
+> ./gradlew bootRun
+
+```
+
+## User Service - Load Balancer
+매번 인스턴스의 포트 번호를 우리가 기입해야 한다는 점이 불편 → 이 과정을 간단히 만들어 보자!
+- 0번으로 설정하면 port 충돌을 고려하지 않아도 됨.
+``` yml
+server:
+  port: 0 # random port
+```
+
+<br>
+
+<img width="817" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/0692d4b9-cbb0-4395-a8cb-b11d4211869b">
+
+- 가동 후 대시 보드의 주소 위에 마우스를 올려 놓으면 다음과 같이 랜덤 생성된 포트를 확인할 수 있음.
