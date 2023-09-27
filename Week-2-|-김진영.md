@@ -17,3 +17,18 @@
 
 * 가동한 서버로 이동했을 때 보이는 화면 
 ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/d2ea7afa-967f-437c-a7be-70a3c489d065)
+
+## User Service- 프로젝트 생성 
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/223b5632-ac57-4327-a550-8c4b5adefdd8)
+
+## User Service - 등록 
+* `Description: Web server failed to start. Port 9001 was already in use.`: 2개의 configuration을 기존의 것을 복사하여 실행하면 위와 같은 에러 메시지가 뜬다. 포트 충돌의 문제 -> 포트 번호 변경 필요 
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/18d59c2c-fdcf-4859-b7b2-3e588aec5170)
+* 터미널에서 명령어를 통해 userservice 추가가 가능 (인텔리제이도 가능) 
+
+## User Service- Load Balancer
+* .yml에서 server.port를 0으로 하는 것은 랜덤포트를 사용하겠다는 의미 
+* 아래의 설정을 통해 eureka 콘솔에서 2개가 정상적으로 인식되도록 함 
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/73807093-5833-4450-9602-774d0651089c)
+
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/1f818102-49af-4be5-ae5b-e92e9432a5f3)
