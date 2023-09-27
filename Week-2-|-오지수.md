@@ -35,3 +35,24 @@ eureka:
 - `USER-SERVICE` 라는 micro service가 등록되었음을 확인할 수 있음. 
   - 경고 메세지는 무시해도 좋음.
 <img width="950" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/273ad560-384d-41a9-a5d0-6925c2967bef">
+
+## User Service - 등록
+<img width="777" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/04e38f7b-e088-4fae-8860-0c835d4eb607">
+
+- 위 버튼을 통해 `UserServiceApplication`을 복사하여 `UserServiceApplication-2`를 생성시켜줌.
+- 하지만 `UserServiceApplication-2`를 실행시켜보면 실행이 되지 않음.
+  - port 번호가 중복되었기 때문!
+
+<br>
+
+<img width="785" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/db69f617-b4b0-421a-a398-ffc3b9b9bbbe">
+
+- 다음과 같이 vm options를 `-Dserver.port=9002`로 설정하여 코드 내의 변경 사항 없이 실행시켜주면 됨.
+
+<br>
+
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/15c9bacf-b37b-4a5f-af47-77f2f6db3d17">
+
+- 유레카 대시보드를 새로고침 해보면?
+  - USER-SERVICE의 Available Zones의 수가 2로 증가하였으며,
+  - Status에 `localhost:9002`가 추가됨.
