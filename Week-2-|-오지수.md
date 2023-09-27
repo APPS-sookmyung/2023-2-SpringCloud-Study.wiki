@@ -100,7 +100,7 @@ eureka:
   instance:
     instance-id: ${spring.cloud.client.hostname}:${spring.application.instance_id:${random.value}}
 ```
-다음과 같이 yml파일의 instance-id 부분을 수정하였음.
+- 다음과 같이 yml파일의 instance-id 부분을 수정하였음.
 
 <br>
 
