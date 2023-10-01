@@ -198,7 +198,9 @@ spring:
 다음과 같이 중간에 Netty라는 비동기 내장 서버가 작동됨을 확인할 수 있음.
 
 <img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26230ee7-b576-438b-93fd-8a13b3bfff5e">
+
 <br>
+
 
 - 하지만 `http://localhost:8000/first-service/welcome` 라고 요청하면? `404 Not Found Error` 발생!
   - 실제로는 `http://localhost:8081/fist-service/welcome`이라고 요청이 되는 것!
