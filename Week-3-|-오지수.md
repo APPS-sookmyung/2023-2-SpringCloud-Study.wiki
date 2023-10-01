@@ -163,7 +163,7 @@ public class ZuulLoggingFilter extends ZuulFilter {
 <img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/260521d1-d45e-43d3-b65c-197a1e148f3e">
 
 
-## ☁️ Spring Cloud Gateway 란?
+## ☁️ Spring Cloud Gateway란?, 프로젝트 생성하기
 - zuul 서비스가 Maintenance 상태로 변경되면서 `Spring Cloud Gateway`가 그 자리를 대신하게 됨.
   - 비동기화 서비스 제공
 
@@ -208,10 +208,6 @@ spring:
 `FirstServiceController`와 `SecondServiceController`의 RequestMapping을 각각 `@RequestMapping("/first-service")`, `@RequestMapping("/second-service")`로 바꾸어 테스트를 진행
 - 다음 사진과 같이 정상 호출 테스트 완료: Microservice mapping 정보 등록 테스트 완료
 <img width="620" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4d48f28e-1554-4853-abfe-e8b736457091">
-
-
-
-## 🖥️ Spring Cloud Gateway - 프로젝트 생성
 
 
 ## 🪴 Spring Cloud Gateway - Filter 적용
