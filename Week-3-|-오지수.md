@@ -197,11 +197,18 @@ spring:
 
 다음과 같이 중간에 Netty라는 비동기 내장 서버가 작동됨을 확인할 수 있음.
 
-<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26230ee7-b576-438b-93fd-8a13b3bfff5e"><br>
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26230ee7-b576-438b-93fd-8a13b3bfff5e"><br><br>
 
 
 - 하지만 `http://localhost:8000/first-service/welcome` 라고 요청하면? `404 Not Found Error` 발생!
   - 실제로는 `http://localhost:8081/fist-service/welcome`이라고 요청이 되는 것!
+
+<br>
+
+- `FirstServiceController`와 `SecondServiceController`의 RequestMapping을 각각 `@RequestMapping("/first-service")`, `@RequestMapping("/second-service")`로 바꾸어 테스트를 진행
+  - 정상 호출 테스트 완료
+<img width="620" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4d48f28e-1554-4853-abfe-e8b736457091">
+
 
 
 ## 🖥️ Spring Cloud Gateway - 프로젝트 생성
