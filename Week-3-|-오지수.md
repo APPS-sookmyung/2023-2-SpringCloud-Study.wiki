@@ -229,12 +229,11 @@ public class FilterConfig {
     public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
                 .route(
-                        r -> r.path("/first-service/**")
-                                // request filter와 response filter를 각각 추가해줌.
-                                .filters(filter -> filter
+                        r -> r.path("/first-service/**") // 1. 경로 확인
+                                .filters(filter -> filter // 2. filter 적용
                                         .addRequestHeader("first-request", "first-request-header")
                                         .addResponseHeader("first-response", "first-response-header"))
-                                .uri("http://localhost:8081"))
+                                .uri("http://localhost:8081")) // 3. url 이동
                 .route(
                         r -> r.path("/second-service/**")
                                 .filters(filter -> filter
@@ -249,3 +248,19 @@ public class FilterConfig {
 <br>
 
 - first-service, second-service에서 request정보를 출력하는 코드를 추가하고, 테스트하면 다음과 같은 결과를 얻을 수 있음.
+```java
+    // request header 정보 출력 코드 추가
+
+    @GetMapping("/message")
+    public String message(@RequestHeader("first-request") String header) {
+        log.info(header);
+        return "Hello World in First Service.";
+    }
+```
+
+<br>
+
+- 다음과 같이 로그를 통해 request-header 값을 확인할 수 있고, postman에서 response의 header값 또한 확인할 수 있다.
+
+<img width="623" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26dbe931-779a-4799-b2c1-c92b5e131d9d">
+<img width="974" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/7fffdc57-54e0-41b7-aaa2-5b7b1bca2cca">
