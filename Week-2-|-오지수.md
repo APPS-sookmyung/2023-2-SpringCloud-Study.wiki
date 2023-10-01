@@ -1,6 +1,6 @@
 # Section 1. Service Discovery
 Written By [Lucy Oh](https://github.com/5jisoo)
-## Spring Cloud Netflix Eureka
+## 📹 Spring Cloud Netflix Eureka
 
 ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/d42b4bec-f95a-4289-a365-7712ea1e793b)
 
@@ -16,7 +16,7 @@ Eureka가 해주는 주된 역할? **Service Discovery!**
 2. MicroService를 사용하고 싶은 Client는 Load Balancer 또는 Api Gateway를 사용하여 자신이 필요한 요청 정보를 전달함.
 3. 그 요청 정보가 Service Discovery에 전달이 되어 필요한 서비스를 찾아줌.
 
-## Eureka Service Discovery - 프로젝트 생성
+## 🪴 Eureka Service Discovery - 프로젝트 생성
 - `netflix-eureka-server`를 추가.
 - 서버 가동 확인!
 <img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/0c800dee-7625-4c4e-9056-4452df3ebc4c">
@@ -31,13 +31,13 @@ eureka:
 
 - 그 외에 Gradle 버전을 7.3으로 변경해주었음.
 
-## User Servcie - 프로젝트 생성
+## 🖥️ User Servcie - 프로젝트 생성
 - `lombok`, `spring-web`, `devtools`, `netflix-eureka-client`를 추가.
 - `USER-SERVICE` 라는 micro service가 등록되었음을 확인할 수 있음. 
   - 경고 메세지는 무시해도 좋음.
 <img width="950" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/273ad560-384d-41a9-a5d0-6925c2967bef">
 
-## User Service - 등록
+## 🙆🏻‍♀️ User Service - 등록
 <img width="777" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/04e38f7b-e088-4fae-8860-0c835d4eb607">
 
 - 위 버튼을 통해 `UserServiceApplication`을 복사하여 `UserServiceApplication-2`를 생성시켜줌.
@@ -79,7 +79,7 @@ $ mvn spring-boot:run -Dspring-boot.run.jvmArguments='-Dserver.port=9003'
 
 ```
 
-## User Service - Load Balancer
+## 🛣️ User Service - Load Balancer
 매번 인스턴스의 포트 번호를 우리가 기입해야 한다는 점이 불편 → 이 과정을 간단히 만들어 보자!
 - 0번으로 설정하면 port 충돌을 고려하지 않아도 됨.
 ``` yml
