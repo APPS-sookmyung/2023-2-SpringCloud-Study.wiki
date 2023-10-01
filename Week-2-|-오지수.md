@@ -1,4 +1,5 @@
 # Section 1. Service Discovery
+Written By [Lucy Oh](https://github.com/5jisoo)
 ## Spring Cloud Netflix Eureka
 
 ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/d42b4bec-f95a-4289-a365-7712ea1e793b)
