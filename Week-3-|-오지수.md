@@ -263,3 +263,31 @@ public class FilterConfig {
 - 다음과 같이 로그를 통해 request-header 값을 확인할 수 있고, postman에서 response의 header값 또한 확인할 수 있다.
 <img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26dbe931-779a-4799-b2c1-c92b5e131d9d">
 <img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/7fffdc57-54e0-41b7-aaa2-5b7b1bca2cca">
+
+### Filter using Property - application.yml
+
+application.yml 파일을 사용해서 다음과 같이 filter를 지정해줄 수도 있음.
+
+```yml
+spring:
+  application:
+    name: apigateway-service
+  cloud:
+    gateway:
+      routes:
+        - id: first-service
+          uri: http://localhost:8081
+          predicates: # 조건
+            - Path=/first-service/**
+          filters:
+            - AddRequestHeader = first-request, first-request-header2
+            - AddResponseHeader = first-response, first-response-header2
+        - id: second-service
+          uri: http://localhost:8082
+          predicates: # 조건
+            - Path=/second-service/**
+          filters:
+            - AddRequestHeader = second-request, second-request-header2
+            - AddResponseHeader = second-response, second-response-header2
+```
+
