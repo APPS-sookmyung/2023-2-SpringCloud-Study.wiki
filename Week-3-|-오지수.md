@@ -1,6 +1,7 @@
 # Section 2. API Gateway Service
 Written By [Lucy Oh](https://github.com/5jisoo)
 ## 🚪 API Gateway란?
+### API Gateway의 구조
 - API Gateway: 사용자가 설정한 라우팅 설정에 따라서 각각 엔드포인트로 클라이언트를 대신해서 요청하고 응답을 받으면 다시 클라이언트한테 전달해주는 프락시 역할을 함.
   - 시스템의 내부 구조는 숨기고 외부의 요청에 대해서 적절한 형태로 가공해서 응답 가능.
 
@@ -19,7 +20,7 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 
 <br> 
 
-
+### Netflix Ribbon
 
 
 ## 📹 Netflix Zuul - 프로젝트 생성
