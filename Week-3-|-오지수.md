@@ -66,6 +66,45 @@ public interface StoreClient {
 ## 📹 Netflix Zuul - 프로젝트 생성
 - Spring Boot 버전을 낮춰서 프로젝트를 생성하고 Zuul이 했던 역할, Gateway의 역할을 살펴보자.
 - Lombok, Spring Web, Spring Eureka Client 를 포함하여 Spring Boot 2.3점대 버전으로 `first-service`, `second-service`를 생성해주자! 
+  - `first-service`: port - 8081
+  - `second-service`: port - 8082
+
+<br>
+
+- `first-service` 설정
+```yml
+server:
+  port: 8081
+spring:
+  application:
+    name: my-first-service # second-service: my-second-service라고 설정해줌.
+eureka:
+  client:
+    fetch-registry: false
+    register-with-eureka: false
+
+```
+
+<br>
+
+- `zuul-service` project를 생성한다
+- 설정 파일
+  - first-service와 second-service를 등록해준다.
+```yml
+server:
+  port: 8000
+spring:
+  application:
+    name: my-zuul-service
+zuul:
+  routes:
+    first-serice:
+      path: /first-service/**
+      url: http://localhost:8081
+    second-service:
+      path: /second-service/**
+      url: http://localhost:8082
+```
 
 
 ## 🌿 Netflix Zuul - Filter 적용
