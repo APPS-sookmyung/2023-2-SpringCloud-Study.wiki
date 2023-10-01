@@ -117,6 +117,50 @@ zuul:
 통일되어있는 주소에서 사용자 요청에 따라 microservice를 다르게 요청한 예시!
 
 ## 🌿 Netflix Zuul - Filter 적용
+- ZuulLoggingFilter class 생성
+```
+@Component
+@Slf4j
+public class ZuulLoggingFilter extends ZuulFilter {
+
+    @Override
+    public Object run() throws ZuulException {
+        log.info("*************** printing logs: ");
+
+        RequestContext currentContext = RequestContext.getCurrentContext(); // request 가져오기
+        HttpServletRequest request = currentContext.getRequest();
+
+        log.info("*************** " + request.getRequestURI());
+        return null;
+    }
+
+    @Override
+    public String filterType() {
+        return "pre";
+    }
+
+    @Override
+    public int filterOrder() {
+        return 1;
+    }
+
+    /**
+     * 필터 사용 여부
+     *
+     * @return
+     */
+    @Override
+    public boolean shouldFilter() {
+        return true;
+    }
+}
+
+```
+
+<br>
+
+- filter 적용 확인하기: `http://localhost:8000/first-service/welcome` 를 호출하면 다음과 같은 로그를 확인할 수 있음.
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/260521d1-d45e-43d3-b65c-197a1e148f3e">
 
 
 ## ☁️ Spring Cloud Gateway 란?
