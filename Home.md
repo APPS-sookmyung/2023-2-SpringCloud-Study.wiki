@@ -28,7 +28,7 @@ Welcome to the 2023-2-SpringCloud-Study wiki!
 
 ### 3️⃣ Week 3. 섹션 2. API Gateway Service (~ Spring Cloud Gate - Filter 적용)
 - [김진영 3주차 정리]()
-- [오지수 3주차 정리]()
+- [오지수 3주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-3-%7C-%EC%98%A4%EC%A7%80%EC%88%98)
 - [주아정 3주차 정리]()
 
 ### 4️⃣ Week 4. 섹션 2. API Gateway Service (마무리), 섹션 3. E-commerce 애플리케이션
