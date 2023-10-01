@@ -261,6 +261,5 @@ public class FilterConfig {
 <br>
 
 - 다음과 같이 로그를 통해 request-header 값을 확인할 수 있고, postman에서 response의 header값 또한 확인할 수 있다.
-
-<img width="623" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26dbe931-779a-4799-b2c1-c92b5e131d9d">
-<img width="974" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/7fffdc57-54e0-41b7-aaa2-5b7b1bca2cca">
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26dbe931-779a-4799-b2c1-c92b5e131d9d">
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/7fffdc57-54e0-41b7-aaa2-5b7b1bca2cca">
