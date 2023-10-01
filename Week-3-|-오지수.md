@@ -164,6 +164,9 @@ public class ZuulLoggingFilter extends ZuulFilter {
 
 
 ## ☁️ Spring Cloud Gateway 란?
+- zuul 서비스가 Maintenance 상태로 변경되면서 `Spring Cloud Gateway`가 그 자리를 대신하게 됨.
+  - 비동기화 서비스 제공
+
 
 
 ## 🖥️ Spring Cloud Gateway - 프로젝트 생성
