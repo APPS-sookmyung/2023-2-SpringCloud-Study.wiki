@@ -220,3 +220,28 @@ spring:
     - 사전, 사후 필터를 각각 `Pre Filter`, `Post Filter`로 작성함.
 
 ### Filter using Java Code - Filter Config
+- 자바 코드로 라우팅 정보 설정하기
+  - 이전에 `application.yml`에서 설정한 라우팅 정보는 주석 처리 한 뒤, 진행하기!
+```java
+@Configuration
+public class FilterConfig {
+    @Bean
+    public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
+        return builder.routes()
+                .route(
+                        r -> r.path("/first-service/**")
+                                // request filter와 response filter를 각각 추가해줌.
+                                .filters(filter -> filter
+                                        .addRequestHeader("first-request", "first-request-header")
+                                        .addResponseHeader("first-response", "first-response-header"))
+                                .uri("http://localhost:8081"))
+                .route(
+                        r -> r.path("/second-service/**")
+                                .filters(filter -> filter
+                                        .addRequestHeader("second-request", "second-request-header")
+                                        .addResponseHeader("second-response", "second-response-header"))
+                                .uri("http://localhost:8082"))
+                .build();
+    }
+}
+```
