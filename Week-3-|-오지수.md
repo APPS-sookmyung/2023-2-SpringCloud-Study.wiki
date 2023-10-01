@@ -279,15 +279,15 @@ spring:
           uri: http://localhost:8081
           predicates: # 조건
             - Path=/first-service/**
-          filters:
-            - AddRequestHeader = first-request, first-request-header2
-            - AddResponseHeader = first-response, first-response-header2
+          filters: # 띄어쓰기에 유의한다
+            - AddRequestHeader=first-request, first-request-header2
+            - AddResponseHeader=first-response, first-response-header2
         - id: second-service
           uri: http://localhost:8082
           predicates: # 조건
             - Path=/second-service/**
           filters:
-            - AddRequestHeader = second-request, second-request-header2
-            - AddResponseHeader = second-response, second-response-header2
+            - AddRequestHeader=second-request, second-request-header2
+            - AddResponseHeader=second-response, second-response-header2
 ```
 
