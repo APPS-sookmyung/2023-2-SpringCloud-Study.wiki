@@ -17,10 +17,29 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 - 로깅, 추적, 상관 관계
 - 헤더, 쿼리 문자열 및 청구 변환
 - IP 허용 목록에 추가
-
-<br> 
+ 
 
 ### Netflix Ribbon
+Spring Cloud 에서의 MSA간 통신을 구현하는 방법에는 2가지가 있음.
+1. RestTemplate
+```java
+RestTemplate restTemplate = new RestTemplate();
+restTemplate.getForObject("http://localhost:8080/", User.class, 200);
+```
+
+2. Feign Client
+    - Feign Client: 특정한 인터페이스를 하나 생성하여 해당 인터페이스를 사용하여 웹으로 따로 호출하고 싶은 추가적인 마이크로 서비스의 이름을 등록하면? 그게 Feign Client임. 
+    - Micre Service의 이름만 가지고 해당 서비스를 호출할 수 있음.
+```java
+@FeignClient("stores")
+public interface StoreClient {
+  @RequestMapping(method = RequestMethod.GET, value="/stores")
+  List<Store> getStores();
+```
+
+- Ribbon : **Client side** Load Balancer (클라이언트 사이드에서 사용할 수 있는 로드밸런서)
+  - 서비스 이름으로 호출
+  - Health Check: 해당하는 서비스가 정상적으로 작동 중인지 확인해줌. 
 
 
 ## 📹 Netflix Zuul - 프로젝트 생성
