@@ -114,6 +114,7 @@ zuul:
 - `http://localhost:8000/second-service/welcome`에 접속하면 `http://localhost:8082/welcome`와 같은 결과를 볼 수 있다.
 <img width="694" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/fc0af23d-9e57-428d-a764-7db971ce0537">
 
+통일되어있는 주소에서 사용자 요청에 따라 microservice를 다르게 요청한 예시!
 
 ## 🌿 Netflix Zuul - Filter 적용
 
