@@ -211,3 +211,10 @@ spring:
 
 
 ## 🪴 Spring Cloud Gateway - Filter 적용
+## Filter 적용 과정
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/6b5511cf-fe48-4201-8c32-d54fbb9e3652)
+1. Client → Spring Cloud Gateway에 요청을 전달
+2. Gateway에서 `First Service` 또는 `Second Service`로 갈지 판단한 다음에 서비스의 요청을 분기해준다.
+    - Gateway에서 Client에 어떤 요청이 들어왔는지 요청 정보를 먼저 받음.
+    - 요청에 대한 사전 조건 - 어떤 이름으로 요청되었는지 - 을 통해 분기해준다. : `predicate` 영역에서 조건을 분기함.
+    - 사전, 사후 필터를 각각 `Pre Filter`, `Post Filter`로 작성함.
