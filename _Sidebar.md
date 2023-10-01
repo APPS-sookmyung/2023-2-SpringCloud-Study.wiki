@@ -3,7 +3,7 @@
 ## 📒 WWL (What We Learned)
 
 <details>
-<summary>🌱 Week 1</summary>
+<summary>🌱 Week 1: Section 1. Microservice와 Spring Cloud의 소개</summary>
 <div markdown="1">
 
 - [김진영 1주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-1-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
@@ -14,7 +14,7 @@
 </details>
 
 <details>
-<summary>🌱 Week 2</summary>
+<summary>🌱 Week 2: Section 2. Service Discovery</summary>
 <div markdown="2">
 
 - [김진영 2주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-2-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
@@ -25,7 +25,7 @@
 </details>
 
 <details>
-<summary>🌱 Week 3</summary>
+<summary>🌱 Week 3: Section 2. API Gateway Service (~ Spring Cloud Gate - Filter 적용)</summary>
 <div markdown="3">
 
 - [김진영 3주차 정리]()
@@ -36,7 +36,7 @@
 </details>
 
 <details>
-<summary>🌱 Week 4</summary>
+<summary>🌱 Week 4: Section 2. API Gateway Service (마무리), Section 3. E-commerce 애플리케이션</summary>
 <div markdown="4">
 
 - [김진영 4주차 정리]()
