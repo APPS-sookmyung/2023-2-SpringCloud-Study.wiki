@@ -67,6 +67,7 @@ public interface StoreClient {
 - Spring Boot 버전을 낮춰서 프로젝트를 생성하고 Zuul이 했던 역할, Gateway의 역할을 살펴보자.
 - Lombok, Spring Web, Spring Eureka Client 를 포함하여 Spring Boot 2.3점대 버전으로 `first-service`, `second-service`를 생성해주자! 
 
+
 ## 🌿 Netflix Zuul - Filter 적용
 
 
