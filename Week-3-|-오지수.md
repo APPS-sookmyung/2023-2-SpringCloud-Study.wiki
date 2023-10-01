@@ -245,3 +245,7 @@ public class FilterConfig {
     }
 }
 ```
+
+<br>
+
+- first-service, second-service에서 request정보를 출력하는 코드를 추가하고, 테스트하면 다음과 같은 결과를 얻을 수 있음.
