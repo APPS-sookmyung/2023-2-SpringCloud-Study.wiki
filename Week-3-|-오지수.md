@@ -167,6 +167,39 @@ public class ZuulLoggingFilter extends ZuulFilter {
 - zuul 서비스가 Maintenance 상태로 변경되면서 `Spring Cloud Gateway`가 그 자리를 대신하게 됨.
   - 비동기화 서비스 제공
 
+- 설정 파일
+```yml
+server:
+  port: 8000
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+spring:
+  application:
+    name: apigateway-service
+  cloud:
+    gateway:
+      routes:
+        - id: first-service
+          uri: http://localhost:8081
+          predicates: # 조건
+            - Path=/first-service/**
+        - id: second-service
+          uri: http://localhost:8082
+          predicates: # 조건
+            - Path=/second-service/**
+```
+
+<br> 
+
+다음과 같이 중간에 Netty라는 비동기 내장 서버가 작동됨을 확인할 수 있음.
+
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/26230ee7-b576-438b-93fd-8a13b3bfff5e">
+
+
 
 
 ## 🖥️ Spring Cloud Gateway - 프로젝트 생성
