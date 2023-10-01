@@ -89,7 +89,7 @@ eureka:
 
 - `zuul-service` project를 생성한다
 - 설정 파일
-  - first-service와 second-service를 등록해준다.
+  - first-service와 second-service 설정.
 ```yml
 server:
   port: 8000
@@ -105,6 +105,11 @@ zuul:
       path: /second-service/**
       url: http://localhost:8082
 ```
+
+<br>
+
+- 다음과 같이 `http://localhost:8000/first-service/welcome`에 접속했을 때, `http://localhost:8081/welcome`와 같은 결과를 볼 수 있다.
+<img width="674" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/78ce54aa-7e83-491a-9477-1297a585c3a6">
 
 
 ## 🌿 Netflix Zuul - Filter 적용
