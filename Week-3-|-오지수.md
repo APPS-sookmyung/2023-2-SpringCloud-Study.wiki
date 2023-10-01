@@ -41,6 +41,12 @@ public interface StoreClient {
   - 서비스 이름으로 호출
   - Health Check: 해당하는 서비스가 정상적으로 작동 중인지 확인해줌. 
 
+<br>
+
+- 클라이언트 로드밸런서? 클라이언트 프로그램 안에서 우리가 이동하고자 하는 마이크로 서비스의 주소값을 직접 관리하는 것.
+<img width="700" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4986e16c-17b7-4422-83dd-9d18b73d9054"/>
+
+
 
 ## 📹 Netflix Zuul - 프로젝트 생성
 
