@@ -38,18 +38,33 @@ public interface StoreClient {
 ```
 
 - Ribbon : **Client side** Load Balancer (클라이언트 사이드에서 사용할 수 있는 로드밸런서)
-  - 서비스 이름으로 호출
+  - **서비스 이름**으로 호출
   - Health Check: 해당하는 서비스가 정상적으로 작동 중인지 확인해줌. 
 
 <br>
 
-- 클라이언트 로드밸런서? 클라이언트 프로그램 안에서 우리가 이동하고자 하는 마이크로 서비스의 주소값을 직접 관리하는 것.
-<img width="700" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4986e16c-17b7-4422-83dd-9d18b73d9054"/>
+- Client Load Balancer: 클라이언트 프로그램 안에서 우리가 이동하고자 하는 마이크로 서비스의 주소값을 직접 관리하는 것.
+<img width="650" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4986e16c-17b7-4422-83dd-9d18b73d9054"/>
+
+### Netflix Zuul
+- API Gateway 역할과 동일한 역할을 수행함.
+  - Routing
+  - API Gateway
+<img width="850" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/c882ae4e-c7a4-4297-abce-7349c0f1077a"/>
+
+<br>
+
+- 참고로 Spring Cloud Ribbon과 Spring Cloud Zuul은 Spring Boot 2.4 버전에서 Maintenance 상태임.
+  - 더 이상 지원 서비스를 하지 않는 보류 상태.: [더 자세한 정보 - Spring 공식 블로그](https://spring.io/blog/2018/12/12/spring-cloud-greenwich-rc1-available-now#spring-cloud-netflix-projects-entering-maintenance-mode)
+  - 스프링부트 버전이 낮다면 지원은 하지만, 최신 버전에서는 사용하지 않는 것을 추천함.
+  - 아래 사진과 같이 대체 가능한 걸 사용하기!
+<img width="758" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4ea27b55-5afa-484d-a6a8-6d40441c04f0">
 
 
+<br>
 
 ## 📹 Netflix Zuul - 프로젝트 생성
-
+- Spring Boot 버전을 낮춰서 프로젝트를 생성하고 Zuul이 했던 역할, Gateway의 역할을 살펴보자.
 
 ## 🌿 Netflix Zuul - Filter 적용
 
