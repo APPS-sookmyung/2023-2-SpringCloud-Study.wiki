@@ -291,3 +291,9 @@ spring:
             - AddResponseHeader=second-response, second-response-header2
 ```
 
+- 필터 적용 성공!
+
+<img width="850" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/fc3d793c-7c45-48d4-bb21-39074629019d">
+<img width="971" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/79367a9e-11d6-4f78-bf93-e88a044b4a33">
+
+
