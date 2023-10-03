@@ -30,7 +30,7 @@
 
 - [김진영 3주차 정리]()
 - [오지수 3주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-3-%7C-%EC%98%A4%EC%A7%80%EC%88%98)
-- [주아정 3주차 정리]()
+- [주아정 3주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-3-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 </div>
 </details>
