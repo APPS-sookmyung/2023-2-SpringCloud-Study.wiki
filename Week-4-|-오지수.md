@@ -201,6 +201,25 @@ spring:
 
 ## 🐇 Spring Cloud Gateway - Load Balancer
 
+<img width="800" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/8c4958cc-da77-44ad-b6e2-00c6a03bd02d">
+
+1. 클라이언트가 요청을 하면?
+2. Eureka Server에 해당 요청이 어느 micro service에 있는지 확인하고 해당 요청이 확인한 micro service로 포워딩 됨.
+3. 이후 First Service 혹은 Second Service로 요청이 전달되고 값이 반환되는 것.
+
+<br>
+
+- `api-gateway-service`의 yml 파일 수정
+  - first, second service의 yml 파일도 동일하게 수정해줌.
+``` yml
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+```
+
 
 <br>
 
