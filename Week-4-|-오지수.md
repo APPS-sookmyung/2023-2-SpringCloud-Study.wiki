@@ -118,6 +118,7 @@ public class GlobalFilter extends AbstractGatewayFilterFactory<GlobalFilter.Conf
 - 로깅 테스트
   - Global Filter가 가장 먼저 실행 그리고 가장 나중에 종료되는 것을 확인할 수 있음.
   - yaml 파일을 통해 설정해준 base Message 확인 가능.
+
 <img width="772" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/225dce46-ede5-4172-9622-783adecfdb88"><br>
 
 <br>
