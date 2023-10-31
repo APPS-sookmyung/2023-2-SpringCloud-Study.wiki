@@ -254,6 +254,7 @@ spring:
 ### First, Second Service 를 각각 2개씩 가동시켜보기
 
 <img width="800" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a17a7ce7-b9a5-4be9-8bcf-46e6d58c802f">
+<br>
 
 - 다음과 같이 Edit Configuration 버튼을 통해 port 번호를 지정한 새로운 인스턴스 생성할 수 있음.
 
