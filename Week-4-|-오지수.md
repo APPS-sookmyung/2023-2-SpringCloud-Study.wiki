@@ -324,6 +324,10 @@ public class FirstServiceController {
 }
 ```
 
+<br>
+
+다음과 같이 설정하면, 인스턴스가 돌아가면서 호출되는 것을 확인할 수 있음.
+
 
 <br>
 
