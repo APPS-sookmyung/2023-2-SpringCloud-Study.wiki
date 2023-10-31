@@ -5,10 +5,19 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 
 다음과 같은 CustomFilter 클래스를 생성시킵니다.
 - 필수적으로 AbstractGatewayFilterFactory 클래스를 상속받아야 함.
-- apply() 메소드를 상속받아 구현합니다. : apply에서 작업하고 싶은 내용을 작성하면 됨.
-  - lambda함수의 매개변수로 exchane와 chain 객체를 전달 받음.
+- apply() 메소드를 상속받아 구현 > GatewayFilter 객체를 반환. : apply에서 작업하고 싶은 내용을 작성하면 됨.
+  - Gateway 객체는 interface. OrderedGatewayFilter 자식 클래스를 사용해 생성하고 반환함.
+  - OrderedGatewayFilter 클래스를 확인해보면 다음과 같이 GatewayFilter와 int를 생성자 매개변수고 가지고 있음을 확인할 수 있음.
+<img width="680" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/9b86b467-9618-4070-a805-5fe610692346">
+
+- lambda함수의 매개변수로 exchane와 chain 객체를 전달 받음.
   - exchange로부터 서버 객체의 req, res를 받아올 수 있음.
+- Spring Webflux 2.0 버전을 사용함.
+  - 기존의 Spring MVC 패턴에서 ServletRequest와 ServletResponse 를 주로 사용하지만, <br> Spring 5.0에서 새롭게 도입된 WebFlux 기능을 사용함.
+  - Server req, res를 쉽게 사용할 수 있도록 도와주는 것이 ServerWebExchange.
+  - GatewayFilterChain 객체는 다양한 필터들을 연결해서 작업을 해줌.
 - Mono 데이터 타입은 웹플럭스(스프링5 에서 추가되어 있는 기능) 비동기 방식의 단일 값 처리에서 주로 사용됨.
+
 
 ``` java
 @Component
@@ -100,8 +109,6 @@ public class GlobalFilter extends AbstractGatewayFilterFactory<GlobalFilter.Conf
   - Global Filter가 가장 먼저 실행 그리고 가장 나중에 종료되는 것을 확인할 수 있음.
   - yaml 파일을 통해 설정해준 base Message 확인 가능.
 <img width="772" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/225dce46-ede5-4172-9622-783adecfdb88">
-
-
 
 
 ## 🐇 Spring Cloud Gateway - Logging Filter
