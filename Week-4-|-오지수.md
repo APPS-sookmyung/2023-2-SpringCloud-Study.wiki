@@ -255,13 +255,13 @@ spring:
 
 <img width="800" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a17a7ce7-b9a5-4be9-8bcf-46e6d58c802f">
 
-<br>
+<br><br>
 
 - 다음과 같이 Edit Configuration 버튼을 통해 port 번호를 지정한 새로운 인스턴스 생성할 수 있음.
 
 <img width="791" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/002d6e1f-5bee-457f-b51c-478a1e49966c">
 
-<br>
+<br><br>
 
 - 결과적으로 이와 같이 first service와 second service에서 각각 두 개의 인스턴스가 등록되었음을 확인할 수 있음.
 
