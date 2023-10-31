@@ -335,5 +335,28 @@ public class FirstServiceController {
 # Section 3. E-commerce Application
 ## 🐇 E-commerce 애플리케이션 개요 및 구성
 
+### 애플리케이션 개요
 <img width="850" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4eb1df81-ed34-4871-9175-8c16f23d76af">
+
+### 애플리케이션 구성
+- 참고로 흑백 처리된 건 후속 강의에 이어서 하신다고.
 <img width="850" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4ffac5d7-99bf-4953-a436-595484eed119">
+
+### 구성 요소
+- Git Repository ; 마이크로서비스 소스 관리 및 프로파일 관리
+- Config Server ; Git 저장소에 등록된 프로파일 정보 및 설정 정보
+- Eureka Server ; 마이크로서비스 등록 및 검색
+- API Gateway Server ; 마이크로서비스 부하 분산 및 서비스 라우팅
+- Microservices ; 회원 MS, 주문 MS, 상품(카테고리) MS
+- Queuing System ; 마이크로서비스 간 메시지 발행 및 구독
+
+### API
+- Catalog Service
+  - GET  /catalog-service/catalogs : 상품 목록 제공
+- User Service
+  - POST /user-service/users : 사용자 정보 등록
+  - GET  /user-service/users : 전체 사용자 조회
+  - GET  /user-service/users/{user_id} : 사용자 정보, 주문 내역 조회
+- Order Service
+  - POST /order-service/users/{user_id}/orders : 주문 등록
+  - GET  /order-service/users/{user_id}/orders : 주문 확인
