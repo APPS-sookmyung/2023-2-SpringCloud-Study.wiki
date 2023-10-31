@@ -53,8 +53,12 @@ public class CustomFilter extends AbstractGatewayFilterFactory<CustomFilter.Conf
 }
 ```
 
+<br>
+
 - 포스트맨 테스트
 <img width="558" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/92d986e0-0c3e-4f56-a931-e9f219d9ac2a">
+
+<br>
 
 - 로깅 확인
 <img width="793" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/153a176e-4460-4f03-ac60-1d15328fa854">
@@ -104,13 +108,17 @@ public class GlobalFilter extends AbstractGatewayFilterFactory<GlobalFilter.Conf
 
 ```
 
+<br>
+
 - yaml 파일 설정. spring.cloud.gateway.default-filters 에서 설정을 해준다!
 <img width="548" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/64d9b231-fc67-48fb-ac24-36b0c0f854ec">
+
+<br>
 
 - 로깅 테스트
   - Global Filter가 가장 먼저 실행 그리고 가장 나중에 종료되는 것을 확인할 수 있음.
   - yaml 파일을 통해 설정해준 base Message 확인 가능.
-<img width="772" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/225dce46-ede5-4172-9622-783adecfdb88">
+<img width="772" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/225dce46-ede5-4172-9622-783adecfdb88"><br>
 
 <br>
 
@@ -157,6 +165,8 @@ public class LoggingFilter extends AbstractGatewayFilterFactory<LoggingFilter.Co
 }
 ```
 
+<br>
+
 - yaml 파일 설정
 ``` yaml
 spring:
@@ -190,6 +200,8 @@ spring:
                 postLogger: true
 ```
 
+<br>
+
 - 실행 확인하기
   - 이상하게도 Global Filter 보다 Logging Filter가 먼저 실행하고, 나중에 종료함.
   - 이전에 OrderedGatewayFilter 객체를 생성할 때 두 번째 인자 값으로 `Ordered.HIGHEST_PRECEDENCE`라고 설정했기 때문에, 우선순위가 가장 높아짐.
@@ -222,8 +234,10 @@ eureka:
       defaultZone: http://localhost:8761/eureka
 ```
 
+<br>
+
 - `api-gateway-service`의 yml 파일에 load balancer 설정 추가.
-- `uri: lb://MY-FIRST-SERVICE` ??
+- `uri: lb://MY-FIRST-SERVICE` 이란?
   - naming service (여기선 discovery service)에 포함된 MY-FIRST-SERVICE 서비스에게 요청을 보내라는 뜻!
 
 ``` yml
