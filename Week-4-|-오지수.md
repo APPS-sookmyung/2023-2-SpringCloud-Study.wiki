@@ -59,6 +59,8 @@ public class CustomFilter extends AbstractGatewayFilterFactory<CustomFilter.Conf
 - 로깅 확인
 <img width="793" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/153a176e-4460-4f03-ac60-1d15328fa854">
 
+<br>
+
 ## 🐇 Spring Cloud Gateway - Global Filter
 글로벌 필터는 **가장 먼저 실행**되고, **가장 나중에 종료**된다!
 
@@ -110,6 +112,7 @@ public class GlobalFilter extends AbstractGatewayFilterFactory<GlobalFilter.Conf
   - yaml 파일을 통해 설정해준 base Message 확인 가능.
 <img width="772" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/225dce46-ede5-4172-9622-783adecfdb88">
 
+<br>
 
 ## 🐇 Spring Cloud Gateway - Logging Filter
 
@@ -190,12 +193,16 @@ spring:
 - 실행 확인하기
   - 이상하게도 Global Filter 보다 Logging Filter가 먼저 실행하고, 나중에 종료함.
   - 이전에 OrderedGatewayFilter 객체를 생성할 때 두 번째 인자 값으로 `Ordered.HIGHEST_PRECEDENCE`라고 설정했기 때문에, 우선순위가 가장 높아짐.
+    - 만약 해당 값을 `Ordered.LOWEST_PRECEDENCE`로 설정한다면, 다시 우선순위가 내려가서 Global Filter가 먼저 실행하고, 나중에 종료하게 됨.
 <img width="787" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/b9db46a1-c8dc-4a27-93c5-8e414eae74e0">
 
+<br>
 
 
 ## 🐇 Spring Cloud Gateway - Load Balancer
 
+
+<br>
 
 # E-commerce 애플리케이션
 ## 🐇 E-commerce 애플리케이션 개요 및 구성
