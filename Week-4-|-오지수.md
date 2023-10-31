@@ -257,11 +257,11 @@ spring:
 
 - 다음과 같이 Edit Configuration 버튼을 통해 port 번호를 지정한 새로운 인스턴스 생성할 수 있음.
 
-<img width="791" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/002d6e1f-5bee-457f-b51c-478a1e49966c"><br><br>
+<img width="791" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/002d6e1f-5bee-457f-b51c-478a1e49966c"><br>
 
 - 결과적으로 이와 같이 first service와 second service에서 각각 두 개의 인스턴스(사용 가능한 availability zone이 2개)가 등록되었음을 확인할 수 있음. 
 
-<img width="954" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/fbd780b4-6c96-4b96-a8bf-2ee9fd317d66"><br><br>
+<img width="954" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/fbd780b4-6c96-4b96-a8bf-2ee9fd317d66"><br>
 
 → 그렇다면 두 개의 인스턴스 중 어느 인스턴스로 요청이 보내지는지 어떻게 확인할까?
 - `server.port=0` 즉 랜덤 포트로 지정하고, instance id 설정해주기
@@ -281,6 +281,11 @@ eureka:
   instance:
     instance-id: ${spring.application.name}:${spring.application.instance_id}:${random.value}
 ```
+
+- 랜덤 아이디 생성 확인 가능
+
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a6bf7f67-058e-4caf-9429-47caa295228a">
+
 
 <br>
 
