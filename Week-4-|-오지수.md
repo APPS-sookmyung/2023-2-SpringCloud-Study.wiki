@@ -4,7 +4,7 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 ### 등록하는 법
 
 다음과 같은 CustomFilter 클래스를 생성시킵니다.
-- 필수적으로 AbstractGatewayFilterFactory 클래스를 상속받아야 합니다.
+- 필수적으로 AbstractGatewayFilterFactory 클래스를 상속받아야 함.
 - apply() 메소드를 상속받아 구현합니다. : apply에서 작업하고 싶은 내용을 작성하면 됨.
   - lambda함수의 매개변수로 exchane와 chain 객체를 전달 받음.
   - exchange로부터 서버 객체의 req, res를 받아올 수 있음.
@@ -51,12 +51,66 @@ public class CustomFilter extends AbstractGatewayFilterFactory<CustomFilter.Conf
 <img width="793" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/153a176e-4460-4f03-ac60-1d15328fa854">
 
 ## 🐇 Spring Cloud Gateway - Global Filter
+글로벌 필터는 **가장 먼저 실행**되고, **가장 나중에 종료**된다!
+
+- GlobalFilter class
+```java
+@Component
+@Slf4j
+public class GlobalFilter extends AbstractGatewayFilterFactory<GlobalFilter.Config> {
+
+    public GlobalFilter() {
+        super(Config.class);
+    }
+
+    @Override
+    public GatewayFilter apply(Config config) {
+        return ((exchange, chain) -> {
+            ServerHttpRequest request = exchange.getRequest();
+            ServerHttpResponse response = exchange.getResponse();
+
+            log.info("Global PRE baseMessage: {}", config.getBaseMessage());
+
+            if (config.isPreLogger()) {
+                log.info("Global Filter Start: request id -> {}", request.getId());
+            }
+
+            return chain.filter(exchange).then(Mono.fromRunnable(() -> {
+                if (config.isPostLogger()) {
+                    log.info("Global Filter End: request code -> {}", response.getStatusCode());
+                }
+            }));
+        });
+    }
+
+    @Data
+    public static class Config {
+        private String baseMessage;
+        private boolean preLogger;
+        private boolean postLogger;
+    }
+}
+
+```
+
+- yaml 파일 설정. spring.cloud.gateway.default-filters 에서 설정을 해준다!
+<img width="548" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/64d9b231-fc67-48fb-ac24-36b0c0f854ec">
+
+- 로깅 테스트
+  - Global Filter가 가장 먼저 실행 그리고 가장 나중에 종료되는 것을 확인할 수 있음.
+  - yaml 파일을 통해 설정해준 base Message 확인 가능.
+<img width="772" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/225dce46-ede5-4172-9622-783adecfdb88">
+
+
+
 
 ## 🐇 Spring Cloud Gateway - Logging Filter
+
+
 
 ## 🐇 Spring Cloud Gateway - Load Balancer
 
 
 # E-commerce 애플리케이션
-
 ## 🐇 E-commerce 애플리케이션 개요 및 구성
+
