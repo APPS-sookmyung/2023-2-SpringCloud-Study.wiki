@@ -209,6 +209,8 @@ spring:
 
 <br>
 
+### yml 파일 설정하기
+
 - `api-gateway-service`의 yml 파일 수정
   - `first, second service`의 yml 파일도 동일하게 수정해줌.
 ``` yml
@@ -221,6 +223,8 @@ eureka:
 ```
 
 - `api-gateway-service`의 yml 파일에 load balancer 설정 추가.
+- `uri: lb://MY-FIRST-SERVICE` ??
+  - naming service (여기선 discovery service)에 포함된 MY-FIRST-SERVICE 서비스에게 요청을 보내라는 뜻!
 
 ``` yml
 spring:
@@ -236,7 +240,7 @@ spring:
             postLogger: true
       routes:
         - id: first-service
-          uri: lb://MY-FIRST-SERVICE # load balancer 설정
+          uri: lb://MY-FIRST-SERVICE # load balancer 설정 
           predicates: 
             - Path=/first-service/**
           filters:
@@ -246,6 +250,20 @@ spring:
       ...
 
 ```
+
+### First, Second Service 를 각각 2개씩 가동시켜보기
+
+<img width="800" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a17a7ce7-b9a5-4be9-8bcf-46e6d58c802f">
+
+- 다음과 같이 Edit Configuration 버튼을 통해 port 번호를 지정한 새로운 인스턴스 생성할 수 있음.
+
+<img width="791" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/002d6e1f-5bee-457f-b51c-478a1e49966c">
+<br>
+
+- 결과적으로 이와 같이 first service와 second service에서 각각 두 개의 인스턴스가 등록되었음을 확인할 수 있음.
+
+<img width="954" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/fbd780b4-6c96-4b96-a8bf-2ee9fd317d66">
+
 
 <br>
 
