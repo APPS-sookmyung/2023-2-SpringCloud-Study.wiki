@@ -113,6 +113,85 @@ public class GlobalFilter extends AbstractGatewayFilterFactory<GlobalFilter.Conf
 
 ## 🐇 Spring Cloud Gateway - Logging Filter
 
+- LoggingFilter class
+```java
+@Component
+@Slf4j
+public class LoggingFilter extends AbstractGatewayFilterFactory<LoggingFilter.Config> {
+
+    public LoggingFilter() {
+        super(Config.class);
+    }
+
+    @Override
+    public GatewayFilter apply(Config config) {
+        GatewayFilter gatewayFilter = new OrderedGatewayFilter((exchange, chain) -> {
+            ServerHttpRequest request = exchange.getRequest();
+            ServerHttpResponse response = exchange.getResponse();
+
+            log.info("Logging PRE baseMessage: {}", config.getBaseMessage());
+
+            if (config.isPreLogger()) {
+                log.info("Logging PRE Filter: request id -> {}", request.getId());
+            }
+
+            return chain.filter(exchange).then(Mono.fromRunnable(() -> {
+                if (config.isPostLogger()) {
+                    log.info("Logging POST Filter: request code -> {}", response.getStatusCode());
+                }
+            }));
+        }, Ordered.HIGHEST_PRECEDENCE); // 두 번째 매개 변수는 필터의 우선순위를 지정함.
+
+        return gatewayFilter;
+    }
+
+    @Data
+    public static class Config {
+        private String baseMessage;
+        private boolean preLogger;
+        private boolean postLogger;
+    }
+}
+```
+
+- yaml 파일 설정
+``` yaml
+spring:
+  application:
+    name: apigateway-service
+  cloud:
+    gateway:
+      default-filters:
+        - name: GlobalFilter
+          args:
+            baseMessage: Spring Cloud Gateway Global Filter
+            preLogger: true
+            postLogger: true
+      routes:
+        - id: first-service
+          uri: http://localhost:8081
+          predicates: 
+            - Path=/first-service/**
+          filters: 
+            - CustomFilter
+        - id: second-service
+          uri: http://localhost:8082
+          predicates: 
+            - Path=/second-service/**
+          filters:
+            - name: CustomFilter
+            - name: LoggingFilter # Logging Filter는 Second Service에만 적용함.
+              args:
+                baseMessage: Hi, there.
+                preLogger: true
+                postLogger: true
+```
+
+- 실행 확인하기
+  - 이상하게도 Global Filter 보다 Logging Filter가 먼저 실행하고, 나중에 종료함.
+  - 이전에 OrderedGatewayFilter 객체를 생성할 때 두 번째 인자 값으로 `Ordered.HIGHEST_PRECEDENCE`라고 설정했기 때문에, 우선순위가 가장 높아짐.
+<img width="787" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/b9db46a1-c8dc-4a27-93c5-8e414eae74e0">
+
 
 
 ## 🐇 Spring Cloud Gateway - Load Balancer
