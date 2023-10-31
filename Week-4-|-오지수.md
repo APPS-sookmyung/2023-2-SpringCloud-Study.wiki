@@ -210,7 +210,7 @@ spring:
 <br>
 
 - `api-gateway-service`의 yml 파일 수정
-  - first, second service의 yml 파일도 동일하게 수정해줌.
+  - `first, second service`의 yml 파일도 동일하게 수정해줌.
 ``` yml
 eureka:
   client:
@@ -220,6 +220,32 @@ eureka:
       defaultZone: http://localhost:8761/eureka
 ```
 
+- `api-gateway-service`의 yml 파일에 load balancer 설정 추가.
+
+```
+spring:
+  application:
+    name: apigateway-service
+  cloud:
+    gateway:
+      default-filters:
+        - name: GlobalFilter
+          args:
+            baseMessage: Spring Cloud Gateway Global Filter
+            preLogger: true
+            postLogger: true
+      routes:
+        - id: first-service
+          uri: lb://MY-FIRST-SERVICE # load balancer 설정
+          predicates: 
+            - Path=/first-service/**
+          filters:
+            - CustomFilter
+        - id: second-service
+          uri: lb://MY-SECOND-SERVICE # load balancer 설정
+      ...
+
+```
 
 <br>
 
