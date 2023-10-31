@@ -257,11 +257,11 @@ spring:
 
 - 다음과 같이 Edit Configuration 버튼을 통해 port 번호를 지정한 새로운 인스턴스 생성할 수 있음.
 
-<img width="791" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/002d6e1f-5bee-457f-b51c-478a1e49966c"><br>
+<img width="791" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/002d6e1f-5bee-457f-b51c-478a1e49966c"><br><br>
 
 - 결과적으로 이와 같이 first service와 second service에서 각각 두 개의 인스턴스(사용 가능한 availability zone이 2개)가 등록되었음을 확인할 수 있음. 
 
-<img width="954" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/fbd780b4-6c96-4b96-a8bf-2ee9fd317d66"><br>
+<img width="954" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/fbd780b4-6c96-4b96-a8bf-2ee9fd317d66"><br><br>
 
 → 그렇다면 두 개의 인스턴스 중 어느 인스턴스로 요청이 보내지는지 어떻게 확인할까?
 - `server.port=0` 즉 랜덤 포트로 지정하고, instance id 설정해주기
@@ -284,7 +284,30 @@ eureka:
 
 - 랜덤 아이디 생성 확인 가능
 
-<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a6bf7f67-058e-4caf-9429-47caa295228a">
+<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a6bf7f67-058e-4caf-9429-47caa295228a"><br><br>
+
+- 랜덤 생성된 Port 번호를 확인하는 방법
+  1. Environment 클래스를 주입받은 뒤, env.getProperty("local.server.port") 를 통해 포트 번호를 가져오기
+  2. HttpServletRequest 클래스를 통해 request.getServerPort() 사용하기
+
+``` java
+@RestController
+@RequestMapping("/first-service")
+@Slf4j
+@RequiredArgsConstructor
+public class FirstServiceController {
+
+    private final Environment env;
+
+    @GetMapping("/check")
+    public String check(HttpServletRequest request) {
+        log.info("Server port={}", request.getServerPort());
+
+        return String.format("Hi, there. This is a message from First Service on PORT %s"
+                , env.getProperty("local.server.port"));
+    }
+}
+```
 
 
 <br>
