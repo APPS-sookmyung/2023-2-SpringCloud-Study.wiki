@@ -41,7 +41,7 @@
 
 - [김진영 4주차 정리]()
 - [오지수 4주차 정리]()
-- [주아정 4주차 정리]()
+- [주아정 4주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-4-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 </div>
 </details>
