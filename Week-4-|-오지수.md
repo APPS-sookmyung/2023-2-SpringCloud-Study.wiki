@@ -324,9 +324,10 @@ public class FirstServiceController {
 }
 ```
 
-<br>
+- 다음과 같이 설정하면, 다음과 같이 **인스턴스가 돌아가면서 호출되는 것**을 확인할 수 있음.
 
-다음과 같이 설정하면, 인스턴스가 돌아가면서 호출되는 것을 확인할 수 있음.
+<img width="472" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/ea4c2b27-8a47-4e85-8b28-e0f69e721bfa">
+<img width="464" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/172ec4e5-45b5-467f-8181-f811e879c25d">
 
 
 <br>
