@@ -335,6 +335,5 @@ public class FirstServiceController {
 # Section 3. E-commerce Application
 ## 🐇 E-commerce 애플리케이션 개요 및 구성
 
-<img width="900" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4eb1df81-ed34-4871-9175-8c16f23d76af">
-<img width="900" alt="image" src="(https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4ffac5d7-99bf-4953-a436-595484eed119">
-
+<img width="850" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4eb1df81-ed34-4871-9175-8c16f23d76af">
+<img width="850" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/4ffac5d7-99bf-4953-a436-595484eed119">
