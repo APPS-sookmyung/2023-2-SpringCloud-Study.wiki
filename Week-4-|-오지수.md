@@ -222,7 +222,7 @@ eureka:
 
 - `api-gateway-service`의 yml 파일에 load balancer 설정 추가.
 
-```
+``` yml
 spring:
   application:
     name: apigateway-service
