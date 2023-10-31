@@ -204,6 +204,6 @@ spring:
 
 <br>
 
-# E-commerce 애플리케이션
+# Section 3. E-commerce Application
 ## 🐇 E-commerce 애플리케이션 개요 및 구성
 
