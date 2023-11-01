@@ -34,7 +34,7 @@ Welcome to the 2023-2-SpringCloud-Study wiki!
 ### 4️⃣ Week 4. 섹션 2. API Gateway Service (마무리), 섹션 3. E-commerce 애플리케이션
 - [김진영 4주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-4-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
 - [오지수 4주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-4-%7C-%EC%98%A4%EC%A7%80%EC%88%98)
-- [주아정 4주차 정리]()
+- [주아정 4주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-4-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 ## 🎯 Troubleshooting
 
