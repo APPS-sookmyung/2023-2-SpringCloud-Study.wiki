@@ -152,4 +152,32 @@ public class RequestUser {
 
 ## 🌱 Users Microservice - Spring Security 연동
 
+- UserServiceApplication에서 다음과 같이 BCryptPasswordEncoder를 Bean으로 등록함.
+
+```java
+@SpringBootApplication
+@EnableDiscoveryClient
+public class UserServiceApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(UserServiceApplication.class, args);
+    }
+
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+```
+
+<br>
+
+- 다음과 같이 사용하면 암호화된 pwd를 db에 저장할 수 있게 됨.
+```java
+userEntity.setEncryptedPwd(passwordEncoder.encode(userDto.getPwd()));
+```
+
+<img width="719" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/75719d7c-fec5-4060-9dbc-de6a76d28834">
+
+
 ## 🌱 이번주 과제 풀이
