@@ -58,5 +58,6 @@
 </details>
 
 ## 🎯 Troubleshooting
+- [`ModelMapper`를 사용할 때 map이 작동되지 않는 오류](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/ModelMapper%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%A0-%EB%95%8C,-map%EC%9D%B4-%EC%9E%91%EB%8F%99%EB%90%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EC%97%90%EB%9F%AC)
 
 ## 🤝 Team Rules
