@@ -120,6 +120,16 @@ public class UserController {
 
 ## 🌱 Users Microservice - H2 DB 연동
 
+- DB는 따로 버전 조정 없이 수동으로 생성해줌
+<img width="500" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/eabcff88-28aa-48e6-bd40-c9c5984d0fcb">
+
+<br>
+
+- 다음과 같이 접속 가능
+<img width="500" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/517d5784-6709-408f-a20c-9deca614fed9">
+
+
+
 ## 🌱 Users Microservice - 사용자 추가
 
 ## 🌱 Users Microservice - JPA
