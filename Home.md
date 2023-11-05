@@ -42,6 +42,7 @@ Welcome to the 2023-2-SpringCloud-Study wiki!
 - [주아정 5주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-5-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 ## 🎯 Troubleshooting
+-[`ModelMapper`를 사용할 때 map이 되지 않는 오류]()
 
 ## 🤝 Team Rules
 
