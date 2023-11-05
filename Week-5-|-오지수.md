@@ -99,7 +99,7 @@ public class Greeting {
 
 - `UserController` 메소드 추가
 
-```
+```java
 @RestController
 @RequestMapping("/")
 @RequiredArgsConstructor
@@ -116,6 +116,7 @@ public class UserController {
 <br>
 
 - 작동 확인 가능
+<img width="600" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/95ce78f8-9d81-4854-8e40-bb6d253249e2">
 
 ## 🌱 Users Microservice - H2 DB 연동
 
