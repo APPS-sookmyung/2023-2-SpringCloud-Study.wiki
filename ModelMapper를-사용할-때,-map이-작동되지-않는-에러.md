@@ -1,4 +1,3 @@
-# ModelMapper를 사용할 때, map이 작동되지 않는 에러
 Written by. [Lucy Oh](https://github.com/5jisoo)
 
 ## 문제 상황
