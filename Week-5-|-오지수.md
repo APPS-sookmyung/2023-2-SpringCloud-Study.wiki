@@ -80,6 +80,42 @@ public class UserController {
 <img width="600" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/1ff8455c-61aa-46c0-9fb2-94e49fe7418c">
 
 
+### @Value 를 사용하여 값을 가져오기
+
+- `Greeting.java` 파일 생성
+  - `@Component`를 통해 Bean으로 등록하여 사용함.
+```java
+@Component
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Greeting {
+    @Value("${greeting.message}")
+    private String message;
+}
+```
+
+<br>
+
+- `UserController` 메소드 추가
+
+```
+@RestController
+@RequestMapping("/")
+@RequiredArgsConstructor
+public class UserController {
+    private final Greeting greeting;
+
+    @GetMapping("/welcome2")
+    public String welcome2() {
+        return greeting.getMessage();
+    }
+}
+```
+
+<br>
+
+- 작동 확인 가능
 
 ## 🌱 Users Microservice - H2 DB 연동
 
