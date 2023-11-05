@@ -128,11 +128,27 @@ public class UserController {
 - 다음과 같이 접속 가능
 <img width="500" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/517d5784-6709-408f-a20c-9deca614fed9">
 
-
-
-## 🌱 Users Microservice - 사용자 추가
-
 ## 🌱 Users Microservice - JPA
+
+- 회원 가입용 req dto를 생성함
+  - `@NotNull`과 `@Size`를 사용하여 Validation을 설정함
+```java
+@Data
+public class RequestUser {
+    @NotNull(message = "Email cannot be null")
+    @Size(min = 2, message = "Email not be less than two characters")
+    @Email
+    private String email;
+
+    @NotNull(message = "Name cannot be null")
+    @Size(min = 2, message = "Name not be less than two characters")
+    private String name;
+
+    @NotNull(message = "Password cannot be null")
+    @Size(min = 8, message = "Password must be greater or equal than 8 characters")
+    private String pwd;
+}
+```
 
 ## 🌱 Users Microservice - Spring Security 연동
 
