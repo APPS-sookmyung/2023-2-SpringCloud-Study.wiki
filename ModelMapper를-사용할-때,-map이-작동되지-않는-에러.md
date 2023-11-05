@@ -26,7 +26,8 @@ Written by. [Lucy Oh](https://github.com/5jisoo)
 <img width="887" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/0f5f9e0c-bb38-4552-a243-02a90063da8e">
 
 ## 해결
-map 메서드의 내부 동작 과정 중 setter가 있을 것이라고 추측함. → 그래서 `@Data`를 Entity위에 추가해주었더니 작동함.
+userDto에 있는 데이터가 UserEntity에 옮겨지지 않았다는 점에서 map 메서드 내부에서 Setter 사용이 필요하진 않을까 추측함. <br>
+→ 그래서 Setter가 포함된 `@Data`를 UserEntity위에 추가해주었더니 작동함.
 - Entity의 모든 변수에 Setter 사용이 유지보수를 어렵게 한다고 생각하기에.. 로직상 필요한 변수에만 `@Setter`를 추가해주었는데 이게 역효과가 남.
 
 
