@@ -16,6 +16,8 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 
 ## 🌱 Users Microservice - welcome() 메소드
 
+### 접속 테스트
+
 - application.yml
 ```yml
 server:
@@ -45,10 +47,37 @@ eureka:
 
 <br>
 
-- `user-service/health_check` 를 실행하면 다음과 같은 화면 확인 가능: 정상 실행 확인!
+- `/health_check` 를 실행하면 다음과 같은 화면 확인 가능: 정상 실행 확인!
+  - **eureka에서 port 번호 확인** 후 /health_check 실행하면 됨
 
 <img width="600" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/b0cc7ca3-e4d6-458e-b6d2-909372e905e1">
 
+### Environment 객체를 사용하여 yml 파일의 값 가져오기
+
+- yml 파일에 다음과 같이 값 설정
+```yml
+greeting:
+  message: Welcome to the Simple E-commerce.
+```
+
+```java
+@RestController
+@RequestMapping("/")
+@RequiredArgsConstructor
+public class UserController {
+    private final Environment env;
+
+    @GetMapping("/welcome")
+    public String welcome() {
+        return env.getProperty("greeting.message");
+    }
+}
+```
+
+<br>
+
+- 다음과 같이 값 확인 가능
+<img width="600" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/1ff8455c-61aa-46c0-9fb2-94e49fe7418c">
 
 
 
