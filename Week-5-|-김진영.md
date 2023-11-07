@@ -34,8 +34,24 @@
 ## 회원가입 (사용자 추가)
 * modelmapper 
     * userDto를 UserEntity class로 바꿔서 새로운 UserEntity 객체 생성 가능 
+        ```java
+        ModelMapper mapper= new ModelMapper();
+        mapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
+        UserEntity userEntity= mapper.map(userDto, UserEntity.class);
+        userEntity.setEncryptedPwd("encrypted_password");
+        ```
+* postman으로 POST 요청을 보낸 결과 
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/9f475373-b0c2-4d04-a618-1909b677a088)
+* table 자동 생성을 위해 datasource를 application.yml에 추가해야함! 
 
-
-
-
+## Spring Security 연동 
+* Spring Security 라이브러리 : Authentication + Authorization 기능을 가지고 있음 
+    1. 애플리케이션에 spring security jar을 dependency에 추가
+    2. WebSecurityConfigurerAdapter를 상속받는 Security Configuration 클래스 생성
+    3. Security Configuration 클래스에 @EnableWebSecurity 추가
+    4. Authentication -> configure(AuthenticationManagerBuilder auth) 메서드를 재정의
+    5. Password encode를 위한 BCrpytPasswordEncoder 빈 정의
+    6. Authorization -> configure(HttpSecurity http) 메서드를 재정의 
+* http.header().frameOptions().disable() 추가하지 않으면 h2-console 접근 안됨! 
+    * 이유: 프레임별로 데이터가 나누어져있기 때문에 무시하도록 해야함 
 
