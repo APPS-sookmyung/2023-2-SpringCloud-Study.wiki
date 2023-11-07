@@ -26,4 +26,16 @@
            private String message;
         }
         ```
+## H2 데이터베이스 연동 
+* h2.console.settings.web-allow-others를 true로 하면 외부에서의 접속을 허용한다는 뜻 
+* 에러 해결: h2 2점대 버전으로 test connection을 실행했으나 test 실패라는 에러가 떴었다. 
+    * `1.3.176` 버전으로 다운그레이드하여 실행했다니 test connection이 성공했다 
+
+## 회원가입 (사용자 추가)
+* modelmapper 
+    * userDto를 UserEntity class로 바꿔서 새로운 UserEntity 객체 생성 가능 
+
+
+
+
 
