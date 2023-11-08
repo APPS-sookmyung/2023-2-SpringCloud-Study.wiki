@@ -244,6 +244,7 @@ userEntity.setEncryptedPwd("encrypted_password");
 ```
 
 - 필드 단위에서 `@AutoWired`를 통해 빈을 생성할 수 있지만 생성자를 통해 주입하는 것이 더 좋다
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/80907516/9dd6853a-961e-4e74-a9e3-16718f427a6e)
 
 ## ✨ Gradle
 ### 정의
@@ -268,6 +269,7 @@ userEntity.setEncryptedPwd("encrypted_password");
 
 5. 재사용에 용이 : 설정 주입 방식으로 정의
 
+![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/80907516/ade17d07-a0a5-4160-acf9-3d85a6c50ad3)
 
 ## ✨ Maven
 ### 정의
