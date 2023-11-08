@@ -53,5 +53,8 @@
     5. Password encode를 위한 BCrpytPasswordEncoder 빈 정의
     6. Authorization -> configure(HttpSecurity http) 메서드를 재정의 
 * http.header().frameOptions().disable() 추가하지 않으면 h2-console 접근 안됨! 
-    * 이유: 프레임별로 데이터가 나누어져있기 때문에 무시하도록 해야함 
+    * 이유: 프레임별로 데이터가 나누어져있기 때문에 무시하도록 해야함
+* @Autowired는 사용자에 의해서 인스턴스가 만들어지는 것이 아니라 스프링의 컨텍스트가 자동으로 등록할 수 있는 빈들을 찾아 메모리에 객체를 생성해주는 것임 
+    * BCryptPasswordEncoder는 생성한 적이 없음 -> @Autowired 사용할 수 없음 
+    * 따라서 (타입이 같도록 하여) 빈으로 직접 등록시켜야 함 
 
