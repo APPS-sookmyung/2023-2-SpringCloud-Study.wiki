@@ -180,4 +180,25 @@ userEntity.setEncryptedPwd(passwordEncoder.encode(userDto.getPwd()));
 <img width="719" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/75719d7c-fec5-4060-9dbc-de6a76d28834">
 
 
-## 🌱 이번주 과제 풀이
+## 🌱 이번주 과제: gradle과 maven에 대해서
+
+### Maven
+프로젝트를 진행하면서 사용하는 수많은 라이브러리들을 관리해주는 도구
+
+장점
+- 라이브러리들과 연관된 라이브러리들까지 거미줄처럼 모두 연동이 되어 관리가 됨.
+- 네트워크를 통해 연관된 라이브러리까지 같이 업데이트를 해주기 때문에 사용이 편리함.
+
+단점
+- XML 사용으로 인한 표현의 어려움!! 가독성이 좋지 않음.
+- 상속구조를 이용
+
+### Gradle
+Gradle은 Groovy를 이용한 빌드 자동화 시스템.
+- Groovy? JVM에서 실행되는 스크립트 언어.
+- 빌드? 소스 코드에 의존성을 추가하여 실행 가능한 jar나 war로 패키징을 해주는 것을 빌드라고 함.
+  - 여기서 Gradle이 코드 실행, 빌드, 라이브러리 관리, 테스팅 등을 진행해줌.
+- 왜 유연할까? 
+  - 동적으로 실행 가능.
+  - 추가적인 로직을 작성하고 싶을 때 스크립트 로직을 직접 작성하는 것도 가능함.
+  - Plugin 호출 가능
