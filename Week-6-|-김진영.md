@@ -37,3 +37,4 @@
     ```
 
 ## Catalogs Microservice 
+* User Microservice 내용과 거의 동일함 
