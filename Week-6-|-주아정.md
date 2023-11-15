@@ -102,7 +102,6 @@ private Date createdAt;
 
 ## ✨ 질문
 ### 1. UserDto
-- userEntity를 그냥 전달할 수는 없나요?
 
 - 왜 userDto가 반환값인가요?
 
@@ -116,8 +115,6 @@ public UserDto getUserByUserId(String userId) {
 ```
 
 - (헷갈려서 다시 적어보는) DTO : 계층 간 데이터 교환을 위해 사용하는 객체
-
-- 거쳐서 가는 건가...
 
 ### 2. setOrders 함수
 
