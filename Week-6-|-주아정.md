@@ -100,39 +100,6 @@ private Date createdAt;
 
 - unique = true
 
-## ✨ 질문
-### 1. UserDto
-
-- 왜 userDto가 반환값인가요?
-
->
-```java
-// user-service -> userServiceImpl.java
-public UserDto getUserByUserId(String userId) {
-	...
-	UserDto userDto = new ModelMapper().map(userEntity, UserDto.class);
-}
-```
-
-- (헷갈려서 다시 적어보는) DTO : 계층 간 데이터 교환을 위해 사용하는 객체
-
-### 2. setOrders 함수
-
->
-```java
-userDto.setOrders(orders);
-```
-
-- userDto에 존재하지 않던데... (기본 제공 함수?)
-
-### 3. 자바 데이터 직렬화
-- 알아서 찾아볼 것
-
-- 직렬화가 필요한 순간?
-
-### 4. CrudRepository 찾아볼 것
-### 5. `@RestController` 찾아볼 것
-
 
 ## ✨ 참고 자료
 https://wildeveloperetrain.tistory.com/49
