@@ -61,7 +61,7 @@
 </details>
 
 <details>
-<summary>🌱 Week 6: Section 5. Catalogs and Orders Microservice </summary>
+<summary>🌱 Week 6: Section 5. Catalogs and Orders Microservice (~ Catalogs Microservice - 기능 구현 ②) </summary>
 <div markdown="6">
 
 - [김진영 6주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-6-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
