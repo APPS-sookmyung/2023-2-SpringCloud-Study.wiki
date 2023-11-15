@@ -48,11 +48,25 @@
 
 <details>
 <summary>🌱 Week 5: Section 4. Users Microservice </summary>
-<div markdown="4">
+<div markdown="5">
 
 - [김진영 5주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-5-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
 - [오지수 5주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-5-%7C-%EC%98%A4%EC%A7%80%EC%88%98)
 - [주아정 5주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-5-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details>
+<summary>🌱 Week 6: Section 5. Catalogs and Orders Microservice </summary>
+<div markdown="6">
+
+- [김진영 6주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-6-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
+- [오지수 6주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-6-%7C-%EC%98%A4%EC%A7%80%EC%88%98)
+- [주아정 6주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-6-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 </div>
 </details>
