@@ -1,4 +1,4 @@
-# S4 : Users Microservice (1)
+# S5 : Catalogs and Orders Microservice (1)
 Written By [Ajeong Joo](https://github.com/ajung7038)
 
 ## ✨ Gateway 연동
