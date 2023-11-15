@@ -1,7 +1,7 @@
 # Section 5. Catalogs and Orders Microservice
 Written By [Lucy Oh](https://github.com/5jisoo)
 
-## ☁️ User Microservice - 사용자 조회
+## ☁️ User Microserivce와 Spring Cloud Gateway 연동
 
 ### User Service와 API Gateway가 연결되지 않는 이유
 
@@ -42,7 +42,8 @@ public class UserController {
 
 <img width="765" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/61c51169-5f9c-452b-ad50-8c5ece6e96ea">
 
+## ☁️ User Microservice - 사용자 조회
 
-## ☁️ User Microserivce와 Spring Cloud Gateway 연동
+### 
 
 ## ☁️ Catalogs Microservice
