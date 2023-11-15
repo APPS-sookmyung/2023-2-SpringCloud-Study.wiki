@@ -36,6 +36,13 @@ public class UserController {
 
 ```
 
+<br>
+
+- 정상 작동 확인
+
+<img width="765" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/61c51169-5f9c-452b-ad50-8c5ece6e96ea">
+
+
 ## ☁️ User Microserivce와 Spring Cloud Gateway 연동
 
 ## ☁️ Catalogs Microservice
