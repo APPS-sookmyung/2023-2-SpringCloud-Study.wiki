@@ -44,6 +44,6 @@ public class UserController {
 
 ## ☁️ Catalogs Microservice
 
-<img width="458" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/314ce8b8-fdb4-4dc2-a4da-ee572142f26d">
+<img width="449" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/9f57498a-7343-4c90-97ee-df74917c8308">
 
 - User Microserivce와 동일하게 작성 후 확인
