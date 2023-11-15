@@ -12,6 +12,30 @@ Written By [Lucy Oh](https://github.com/5jisoo)
 `user-service`라는 접두사가 붙었기에 정상적으로 user service라는 micro service로 요청이 전달이 되었으나, <br>
 해당 url은 `/health_check` 가 아닌, `/user-service/health-check` 로 전달되는 것!
 
+<br>
+
+따라서 user service에서의 UserController를 다음과 같이 고쳐주면 정상 작동을 확인할 수 있음.
+
+```java
+@RestController
+@RequestMapping("/")
+@RequiredArgsConstructor
+public class UserController {
+    private final UserService userService;
+    private final Environment env;
+    private final Greeting greeting;
+
+    @GetMapping("/user-service/health_check")
+    public String status() {
+        return String.format("It's Working in User Service on PORT %s",
+                env.getProperty("local.server.port"));
+    }
+
+   ....
+}
+
+```
+
 ## ☁️ User Microserivce와 Spring Cloud Gateway 연동
 
 ## ☁️ Catalogs Microservice
