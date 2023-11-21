@@ -37,3 +37,20 @@
     }
     ```
 
+# 과제 
+1. **아래와 같이 작성하면 문제가 생기는 이유**
+```java
+// 1번 post id에 맞는 Comment 리스트를 DB에서 꺼내옴.
+List<Comment> commentList = commentRepository.findCommentsByPost(Post post);
+
+List<CommentDto> commentDtoList = commentList.stream().map(
+	comment -> {
+			Member member = comment.getMember(); // 2번
+			return new CommentDto(member.getNickname(), member.getProfile(), comment.getContent())
+	}
+).collect(Collectors.toList());
+```
+* 이 문제는 통상적으로 `N+1 문제`라 부릅니다
+* N+1 문제? : 1번의 쿼리를 날렸을 때 의도하지 않은 N번의 쿼리가 추가적으로 실행되는 것 
+
+2. **문제 해결 방법**
