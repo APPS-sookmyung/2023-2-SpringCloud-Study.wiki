@@ -52,5 +52,20 @@ List<CommentDto> commentDtoList = commentList.stream().map(
 ```
 * 이 문제는 통상적으로 `N+1 문제`라 부릅니다
 * N+1 문제? : 1번의 쿼리를 날렸을 때 의도하지 않은 N번의 쿼리가 추가적으로 실행되는 것 
+* JPA repository를 활용해 인터페이스 메소드 호출(read)시 1:N (N:1) 관계를 가진 엔티티 조회 시 발생 
+    * JPA Repository로 find 시 실행하는 첫 쿼리에서 하위 엔티티까지 한 번에 가져오지 않고 하위 엔티티를 사용할 때 추가로 조회하기 때문 
+    * LAZY(지연 로딩)에서 JPQL에서 만든 SQL를 가지고 데이터를 조회 -> JPA에서 FETCH 전략을 가지지만 지연 로딩이기 때문에 추가 조회는 하지 않지만, 하위 엔티티를 가지고 작업하게 되면 추가 조회가 발생하기 때문에 N+1 문제가 발생
 
 2. **문제 해결 방법**
+1. FetchJoin 방법: 두 테이블을 JOIN하는 쿼리를 직접 작성해주는 방법
+    * 그러나 번거롭게 쿼리문을 작성해야하고 1:N 관계가 2개 이상인 경우 사용이 불가능 
+2. @EntityGraph(attributePahts={"같이 조회할 연관 엔티티명", ..})를 사용 
+    * 1번의 방법과 동일하게 JPQL을 사용해 쿼리문을 작성하고 필요한 연관관계를 EntityGraph에 설정 
+    * 아우터조인이 일어남 
+    * 아래와 같이 수정하면 될 것 같음 
+        ```java
+        @EntityGraph(attributePaths={"comments"}
+        @Query("select DISTINCT c from Comment c") 
+        ``` 
+
+* 참고글: https://dev-coco.tistory.com/165 
