@@ -129,3 +129,77 @@ public String save(@RequestParam("username") String username, @RequestParam("age
 
 
 - 사용자가 전달했던 UserName과 Password 두 개를 가지고 로그인 처리를 해준다
+
+## ✨ 7주차 과제
+### 문제
+- 게시판 화면, 그 중에서 댓글 리스트를 DTO로 전달한다고 가정한다
+- 댓글의 프로필 사진, 프로필 닉네임 정보도 가져와야 하기 때문에 댓글 DB + 멤버 DB가 필요하다
+- 조인을 수동 쿼리로 작성하기는 귀찮으니 대충 이렇게 코드를 짠다
+
+>
+
+```java
+// 1번 post id에 맞는 Comment 리스트를 DB에서 꺼내옴.
+List<Comment> commentList = commentRepository.findCommentsByPost(Post post);
+
+List<CommentDto> commentDtoList = commentList.stream().map(
+	comment -> {
+			Member member = comment.getMember(); // 2번
+			return new CommentDto(member.getNickname(), member.getProfile(), comment.getContent())
+	}
+).collect(Collectors.toList());
+```
+- 이렇게 작성하면 문제가 생기므로 문제를 해결 해야 한다
+
+### 답
+- Member과 관련된 N+1 쿼리 문제가 발생한다
+- `comment.getMember()`을 호출하며 `Member` 객체를 가져오게 되는데, 여기서 N+1 쿼리 문제가 발생할 수 있다.
+
+### `N+1 쿼리 문제`
+- 관련 엔티티를 로딩하는 동안 발생하는 성능 이슈이다.
+
+### 해결
+1. fetch join
+- 해결 방법으로는 회원 정보를 한 번에 가져오는 Hibernate의 `fetch join` 등을 사용할 수 있다
+2. Batch Fetching
+- 연관된 엔티티들을 일괄로 가져올 수 있다
+- ex) `@BatchSize` 애노테이션을 사용해 한 번에 가져올 엔티티의 수를 지정할 수 있다
+
+>
+
+```java
+@Entity
+public class Comment {
+    //...
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "member_id")
+    @BatchSize(size = 10) // 10개씩 일괄로 가져옴
+    private Member member;
+
+    //...
+}
+```
+
+3. Entity Graph
+- 특정 연관 관계의 로딩 전략 제어가 가능해 이를 이용해 JPQL이나 메소드 이름 쿼리에서 사용할 수 있다
+
+>
+
+```java
+@NamedEntityGraph(name = "comment-with-member", attributeNodes = @NamedAttributeNode("member"))
+@Entity
+public class Comment {
+    //...
+}
+```
+
+>
+
+```java
+// 사용
+@EntityGraph("comment-with-member")
+@Query("SELECT c FROM Comment c WHERE c.post = :post")
+List<Comment> findCommentsByPost(@Param("post") Post post);
+
+```
