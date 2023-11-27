@@ -50,4 +50,23 @@
     * creds에 어떤 값들이 들어가있는지 확인이 가능하다 
 
 ## 로그인 처리 과정 
+* /login api는 직접 등록하지 않았지만 Spring Security가 기본으로 제공해주는 api임 
+* 과정
+    1. SpringBootApplication이 기동되면서 @Configuration에 관련되어있는 클래스들이 메모리에 올라감(bean으로 등록)
+    2. (breaking point) RequestLogin 모델 클래스로 바꿈 
+        * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/c57eb480-97bb-4a91-ab84-caf62a2a405f)
+    3. loadUserByUsername()로 이동 
+        * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/da3a3230-7dc8-4dc5-8a31-87c8f6a9c8ce)
+        * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/417532b5-5986-4709-8598-cc5109d3d8e3)
+        * User(SpringSecurity에 있는 User라는 것을 사용) 모델이 만들어짐 
+            ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/f469fe46-d240-4668-8a32-697f6a3b1c28)
+
+        * log.debug를 통해 사용자가 입력했던 email 정보를 debug console에서 확인 가능했다
+            ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/ca7ca468-abe9-46bc-b620-9a16101845ea)
+    4. 다음으로 successfulAuthentication에서 토큰을 줘야함 -> 유저id로 토큰을 만들고자 함 (유저email을 가져오기 위해 getUserDetailsByEmail()을 통해 실제 값을 db에서 가져오고자 함)
+        * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/1820e7c3-5573-4e26-9c17-fc4a70f483da)
+
+
+
+
 
