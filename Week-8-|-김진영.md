@@ -71,4 +71,56 @@
     * application.yml에 expiration_time과 secret을 추가 
         ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/7fb8e4f0-afce-4149-b31c-2e717ef735ef)
     * 60초*60분*24 = 하루 => 하루 * 1000 = 하루짜리 토큰이 만들어짐 (8640000)
+    * successfulAuthentication을 아래와 같이 수정 
+ ```java
+    @Override
+    protected void successfulAuthentication(HttpServletRequest request,
+                                            HttpServletResponse response,
+                                            FilterChain chain,
+                                            Authentication authResult) throws IOException, ServletException {
+       String userName= ((User)authResult.getPrincipal()).getUsername();
+       UserDto userDetails=userService.getUserDetailsByEmail(userName);
 
+       //토큰 생성
+        String token= Jwts.builder()
+                .setSubject(userDetails.getUserId())
+                .setExpiration(new Date(System.currentTimeMillis()+
+                        Long.parseLong(env.getProperty("token.expiration_time")))) //현재 시간과 더함
+                .signWith(SignatureAlgorithm.HS512,env.getProperty("token.secret")) //암호화
+                .compact();
+
+        response.addHeader("token",token);
+        //제대로 전달되었는지 userId를 헤더에 전달하여 확인
+        response.addHeader("userId",userDetails.getUserId());
+    }
+```
+    * 디버그한 결과, 해당 breaking point에서 token이 생성된 것을 확인 가능 
+        ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/58f8d8d0-82c8-4510-8d9a-2628c422c669)
+    * postman에서 token 정보가 들어온 것도 확인 가능
+        ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/c4f0ecd9-b007-4ba8-8624-c2942f02c1eb)
+### JWT 처리 과정 
+* 전통적인 인증 시스템 
+    ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/c1b1bfca-4134-4eb7-8351-570688ff558b)
+    * 문제점 
+        1. 세션과 쿠키는 모바일 애플리케이션에서 유효하게 사용할 수 없음 (공유 불가)
+            * 모바일 애플리케이션은 웹 브라우저 방식이 아니라 별도의 실행환경을 가지고 있기 때문 
+            * ex. React(자바스크립트)와 Java(자바)는 세션 공유가 되지 않는다 
+        2. 렌더링된 HTML 페이지가 반환되지만, 모바일 애플리케이션에서는 JSON(or XML)과 같은 포맷 필요 
+* Token 기반 인증 시스템 : JWT도 여기에 속함 
+    ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/1a23d639-d3c3-4275-b783-ae500d932f26)
+    * 전통적인 인증 시스템과 달리 (2)에서 `token`을 보내줌 
+    * token을 받은 client는 추가적인 요청을 함 (토큰이 있다 == 권한이 있다) 
+    * token을 받은 서버는 이를 가지고 추가적인 요청 작업을 처리 
+* JWT(JSON Web Token)
+    * 인증 헤더 내에서 사용되는 토큰 포맷
+    * 두 개의 시스템끼리 안전한 방법으로 통신 가능 
+    * jwt.io라는 사이트에서 postman에서 확인했던 token을 넣어주면 부여했었던 userId값을 확인 가능함 
+        ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/36901995-9823-4583-aff2-1a64c9dfba71)
+    * 장점
+        * 클라이언트 독립적인 서비스(stateless): 독립적으로 client와 통신할 수 있는 방법이 생김 
+        * CDN: Contents Delivery Network -> 중간 단계(캐시 서버)에서 캐시서버와도 인증처리가 가능 
+        * No Cookie-Session (No CSRF, 사이트간 요청 위조): 요청 정보 자체가 위조될 수 있는 환경의 가능성이 현저히 적어짐 
+        * 지속적인 토큰 저장: 토큰 값을 다양한 형태로 저장 가능 
+            ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/181b5fa9-51bd-4c9c-9a23-fec396622b9b)
+            * 서버 안에 세션 공유를 따로 하지 않더라도 발급되었던 JWT를 데이터베이스에 보관
+            * Server 1에서 발급되어진 token을 Server 3에서 요청한다면 사용가능 -> 세션 간의 공유가 가능해진다 
