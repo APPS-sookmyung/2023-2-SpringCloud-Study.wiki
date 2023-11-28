@@ -66,7 +66,9 @@
     4. 다음으로 successfulAuthentication에서 토큰을 줘야함 -> 유저id로 토큰을 만들고자 함 (유저email을 가져오기 위해 getUserDetailsByEmail()을 통해 실제 값을 db에서 가져오고자 함)
         * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/1820e7c3-5573-4e26-9c17-fc4a70f483da)
 
-
-
-
+## 로그인 성공 처리 
+* 토큰등록 : jsontoken 라이브러리 사용 
+    * application.yml에 expiration_time과 secret을 추가 
+        ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/7fb8e4f0-afce-4149-b31c-2e717ef735ef)
+    * 60초*60분*24 = 하루 => 하루 * 1000 = 하루짜리 토큰이 만들어짐 (8640000)
 
