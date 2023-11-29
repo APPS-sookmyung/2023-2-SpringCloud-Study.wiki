@@ -26,3 +26,7 @@ written by. [Jisoo Oh](https://github.com/5jisoo)
 ```
 
 <img width="761" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/f057f62e-914b-4985-9dcd-5acde041bc64">
+
+## 🌿 User Microservice - 테스트
+
+<img width="764" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a651b377-3bdb-4990-8686-f368cbe91b04">
