@@ -124,3 +124,76 @@
             * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/181b5fa9-51bd-4c9c-9a23-fec396622b9b)
             * 서버 안에 세션 공유를 따로 하지 않더라도 발급되었던 JWT를 데이터베이스에 보관
             * Server 1에서 발급되어진 token을 Server 3에서 요청한다면 사용가능 -> 세션 간의 공유가 가능해진다 
+
+## AuthorizationHeaderFilter 추가 
+* AuthorizationHeaderFilter 코드 
+    ```java
+    //과정: login -> token 반환받음 -> 클라이언트에서 users 요청(with token)
+    //-> header(include token) 서버측에서 token이 맞는지 확인
+    @Override
+    public GatewayFilter apply(Config config) {
+        return (exchange, chain) ->{
+            ServerHttpRequest request=exchange.getRequest(); //요청 정보
+            //사용자가 헤더에 로그인을 했을때 받았던 토큰을 전달해주는 코드 작성
+            //사용자가 전달한 헤더에 authorization 정보가 포함되었는지 확인
+            if (!request.getHeaders().containsKey(HttpHeaders.AUTHORIZATION)){
+                return onError(exchange,"no authorization header", HttpStatus.UNAUTHORIZED);
+            }
+            //헤더에 authorization 정보가 있으면 가져옴
+            String authorizationHeader = request.getHeaders().get(HttpHeaders.AUTHORIZATION).get(0);
+            //token을 가져와서 Bearer을 빈 문자열("")로 변경하고 나머지를 token으로 인식
+            String jwt= authorizationHeader.replace("Bearer","");
+
+            //만약 유효하지 않은 token이라면 에러 메시지 출력 
+            if (!isJwtValid(jwt)){
+                return onError(exchange,"JWT token is not valid", HttpStatus.UNAUTHORIZED);
+            }
+
+            return chain.filter(exchange); //통과라는 메시지 return
+        };
+    }
+
+    private boolean isJwtValid(String jwt) {
+        boolean returnValue=true;
+
+        String subject=null;
+        try{
+            subject= Jwts.parser().setSigningKey(env.getProperty("token.secret")) //token.secret을 가지고 복호화
+                    .parseClaimsJws(jwt).getBody()//문자형 token으로 parsing
+                    .getSubject(); //그 안에서 subject만 추출
+        }catch(Exception ex){
+            returnValue=false;
+        }
+
+        //정상적인 subject인가
+        if (subject ==null || subject.isEmpty()){
+            returnValue=false;
+        }
+        return returnValue;
+    }
+
+    // mono, flux 는 spring WebFlux(MVC가 아님! spring 5.0에서 추가됨)에서 나온 개념
+    // 클라이언트 요청이 왔을때 반환시켜주는 데이터 타입
+    //단일값이면 mono, 여러 값이면 flux 사용
+    //webflux에서는 servlet 개념을 사용하지 않음
+    private Mono<Void> onError(ServerWebExchange exchange, String err, HttpStatus httpStatus) {
+        ServerHttpResponse response= exchange.getResponse();
+        response.setStatusCode(httpStatus);
+
+        log.error(err);
+        return response.setComplete();
+    }
+    ```
+* 아래와 같이 apigateway-service application.yml에서 GET방식의 모든 user-service 호출에 대해서 AuthorizationHeaderFilter를 추가 
+    * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/0a9380e1-da62-4012-ba3c-d7f0da15eb97)
+### 테스트 
+* 아래와 같이 request를 보내면 AuthorizationHeaderFilter에 의해서 401 에러 (권한이 없다)를 보냄 
+    * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/df267010-0831-41e1-8a09-5e67dd8fc262)
+    * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/323ee1a2-104e-4b05-8eab-7584e7c9f7cb)
+* 하지만 login 후 받는 token 정보를 Authorization에 담아서 보내면 
+    * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/d7f447a5-8b01-43ce-aa20-ada5d02b5a90)
+    * 디버깅 시 authorizationHeader에 token이 전달된것을 확인 가능 
+        * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/3c6c53ae-9eb8-4814-9d27-67e33d76abf9)
+
+
+
