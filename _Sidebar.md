@@ -72,12 +72,23 @@
 </details>
 
 <details>
-<summary>🌱 Week 7. 섹션 6 Users Microservice (~ Users Microservice - loadUserByUsername() 구현) </summary>
-<div markdown="6">
+<summary>🌱 Week 7. Section 6 Users Microservice (~ Users Microservice - loadUserByUsername() 구현) </summary>
+<div markdown="7">
 
 - [김진영 7주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-7-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
 - [오지수 7주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-7-%7C-%EC%98%A4%EC%A7%80%EC%88%98)
 - [주아정 7주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-7-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
+
+</div>
+</details>
+
+<details>
+<summary>🌱 Week 8. Section 6 Users Microservice (마무리) </summary>
+<div markdown="8">
+
+- [김진영 8주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-8-%7C-%EA%B9%80%EC%A7%84%EC%98%81)
+- [오지수 8주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-8-%7C-%EC%98%A4%EC%A7%80%EC%88%98)
+- [주아정 8주차 정리](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/wiki/Week-8-%7C-%EC%A3%BC%EC%95%84%EC%A0%95)
 
 </div>
 </details>
