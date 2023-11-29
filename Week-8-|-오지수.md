@@ -30,3 +30,4 @@ written by. [Jisoo Oh](https://github.com/5jisoo)
 ## 🌿 User Microservice - 테스트
 
 <img width="764" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/a651b377-3bdb-4990-8686-f368cbe91b04">
+<img width="752" alt="image" src="https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/96935231/97a6251d-05da-435e-b421-a1e56783ab05">
