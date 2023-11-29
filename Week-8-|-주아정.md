@@ -1,4 +1,4 @@
-# S5 ~ S6 : Users Microservice (~ Users Microservice - loadUserByUsername() 구현)
+# S6 : Users Microservice (마무리)
 Written By [Ajeong Joo](https://github.com/ajung7038)
 
 
