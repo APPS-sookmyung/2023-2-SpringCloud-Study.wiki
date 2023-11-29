@@ -94,9 +94,9 @@
         response.addHeader("userId",userDetails.getUserId());
     }
 ```
-    * 디버그한 결과, 해당 breaking point에서 token이 생성된 것을 확인 가능 
+* 디버그한 결과, 해당 breaking point에서 token이 생성된 것을 확인 가능 
         ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/58f8d8d0-82c8-4510-8d9a-2628c422c669)
-    * postman에서 token 정보가 들어온 것도 확인 가능
+* postman에서 token 정보가 들어온 것도 확인 가능
         ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/c4f0ecd9-b007-4ba8-8624-c2942f02c1eb)
 ### JWT 처리 과정 
 * 전통적인 인증 시스템 
@@ -121,6 +121,6 @@
         * CDN: Contents Delivery Network -> 중간 단계(캐시 서버)에서 캐시서버와도 인증처리가 가능 
         * No Cookie-Session (No CSRF, 사이트간 요청 위조): 요청 정보 자체가 위조될 수 있는 환경의 가능성이 현저히 적어짐 
         * 지속적인 토큰 저장: 토큰 값을 다양한 형태로 저장 가능 
-            ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/181b5fa9-51bd-4c9c-9a23-fec396622b9b)
+            * ![image](https://github.com/APPS-sookmyung/2023-2-SpringCloud-Study/assets/65723420/181b5fa9-51bd-4c9c-9a23-fec396622b9b)
             * 서버 안에 세션 공유를 따로 하지 않더라도 발급되었던 JWT를 데이터베이스에 보관
             * Server 1에서 발급되어진 token을 Server 3에서 요청한다면 사용가능 -> 세션 간의 공유가 가능해진다 
